@@ -2,6 +2,10 @@
 
 Newest first. Dates are when the change went live.
 
+## 0.7 (27 December 2026)
+
+1. Incident tracker (template 7): a spreadsheet with a self-filling dashboard, and the same tracker as five slides to print or show. It tracks the seven steps, your deadlines, and four gates to restoration.
+
 ## 0.6 (27 December 2026)
 
 1. Quiet-day item seven: the closing sentence now tells the reader what to do with the number.
