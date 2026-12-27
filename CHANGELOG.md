@@ -2,6 +2,13 @@
 
 Newest first. Dates are when the change went live.
 
+## 0.5 (27 December 2026)
+
+From reader feedback.
+
+1. Evidence page: where the records are when you bought the AI and did not build it, with Microsoft 365 Copilot as the example (the CopilotInteraction audit record and the list of files Copilot read).
+2. Quiet-day list: the off-switch item now asks how to turn an AI tool off if the usual way of reaching it is not working.
+
 ## 0.4 (27 December 2026)
 
 1. Quiet-day list grows to seven: work out what a day without each important process costs, and which suppliers it depends on.
