@@ -2,6 +2,10 @@
 
 Newest first. Dates are when the change went live.
 
+## 0.6 (27 December 2026)
+
+1. Quiet-day item seven: the closing sentence now tells the reader what to do with the number.
+
 ## 0.5 (27 December 2026)
 
 From reader feedback.
