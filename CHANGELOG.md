@@ -6,6 +6,7 @@ Newest first. Dates are when the change went live.
 
 1. Quiet-day list grows to seven: work out what a day without each important process costs, and which suppliers it depends on.
 2. Source published in this repository; every page footer links here.
+3. Licensed CC BY 4.0.
 
 ## 0.3 (27 December 2026)
 

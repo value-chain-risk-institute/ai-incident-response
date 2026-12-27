@@ -43,4 +43,8 @@ Joshua Marpet and Cairn Viktor, for The Value Chain Risk Institute. Cairn Viktor
 
 ## Licence
 
-Copyright 2026 Value Chain Risk Institute. A licence has not been chosen yet. Until one is posted here, please link to the hub rather than copying it.
+Copyright 2026 Value Chain Risk Institute. Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0); the full text is in the LICENSE file.
+
+You may copy, adapt, and reuse this material, including commercially, as long as you give credit. Suggested credit: "AI Incident Response hub, The Value Chain Risk Institute (Joshua Marpet and Cairn Viktor), https://valuechainrisk.org/ai-incident-response/, CC BY 4.0", and say if you changed it.
+
+The licence covers the hub's text, templates, and command examples. It does not cover the VCRI name and logo. The material is provided as is, with no warranty; it is a draft and is not legal advice.
