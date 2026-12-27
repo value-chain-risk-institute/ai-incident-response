@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<!-- AI Incident Response hub, The Value Chain Risk Institute. Public draft. Not legal advice. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preserve and Find the Evidence · AI Incident Response · VCRI</title>
+    <meta name="description" content="The golden rules and ready-to-use commands for capturing logs, cloud audit trails, and AI-specific records during an incident without contaminating them. Free and vendor-neutral.">
+    <meta name="author" content="Value Chain Risk Institute">
+    <link rel="canonical" href="https://valuechainrisk.org/ai-incident-response/evidence/">
+
+    <meta property="og:title" content="Preserve and find the evidence">
+    <meta property="og:description" content="Golden rules and ready-to-use commands for preserving incident evidence, including AI-specific records, without contaminating it.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://valuechainrisk.org/ai-incident-response/evidence/">
+    <meta property="og:site_name" content="Value Chain Risk Institute">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-primary: #0a0f1a; --bg-secondary: #111827; --bg-card: #1a2235;
+            --text-primary: #f0f4f8; --text-secondary: #94a3b8; --text-muted: #64748b;
+            --accent-blue-light: #60a5fa; --accent-gold: #f59e0b; --accent-gold-light: #fbbf24;
+            --accent-purple: #a78bfa; --accent-red: #f87171;
+            --border-subtle: rgba(148, 163, 184, 0.15);
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+        a { color: var(--accent-blue-light); }
+
+        .hero { max-width: 820px; margin: 0 auto; padding: 8rem 2rem 1rem; }
+        .eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-purple); margin-bottom: 1rem; }
+        h1 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
+        .lede { font-size: 1.15rem; color: var(--text-secondary); margin-bottom: 1rem; }
+
+        .wrap { max-width: 820px; margin: 0 auto; padding: 1rem 2rem 4rem; }
+        h2 { font-size: 1.35rem; font-weight: 700; margin: 2.5rem 0 0.4rem; }
+        .sub { color: var(--text-muted); margin-bottom: 1rem; font-size: 0.98rem; }
+        p { color: var(--text-secondary); margin-bottom: 1rem; }
+        ul, ol { color: var(--text-secondary); margin: 0 0 1rem 1.3rem; } li { margin-bottom: 0.4rem; }
+        .back { display: inline-block; color: var(--accent-blue-light); text-decoration: none; font-size: 0.9rem; margin-bottom: 0.5rem; }
+
+        .rules { background: rgba(245,158,11,0.08); border-left: 4px solid var(--accent-gold); border-radius: 0 10px 10px 0; padding: 1.3rem 1.6rem; margin: 1.3rem 0; }
+        .rules h3 { color: var(--accent-gold-light); font-size: 1.05rem; margin-bottom: 0.5rem; }
+        .rules ol { margin: 0 0 0 1.2rem; color: var(--text-secondary); } .rules li { margin-bottom: 0.4rem; }
+        .rules li b { color: var(--text-primary); }
+
+        pre { background: #0d1320; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1rem 1.2rem; overflow-x: auto; margin: 0.3rem 0 1rem; font-size: 0.85rem; line-height: 1.55; }
+        code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #d6e2f0; }
+        pre code .c { color: #6b7a90; }
+
+        .note { background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1.25rem 1.5rem; margin: 2.5rem 0 0; font-size: 0.92rem; color: var(--text-muted); }
+        .note b { color: var(--text-secondary); } .note a { color: var(--accent-blue-light); }
+
+        footer { background: var(--bg-secondary); border-top: 1px solid var(--border-subtle); padding: 3rem 2rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; margin-top: 3rem; }
+        footer a { color: var(--accent-blue-light); text-decoration: none; }
+
+        @media (max-width: 640px) { .hero { padding: 7rem 1.25rem 1rem; } .wrap { padding: 1rem 1.25rem 3rem; } }
+        /* roles */
+        .who { display:inline-block; font:700 0.68rem/1 Inter,sans-serif; letter-spacing:.04em; text-transform:uppercase; padding:.24rem .45rem; border-radius:4px; margin-right:.5rem; vertical-align:.1em; white-space:nowrap; }
+        .who-you { background:#123524; color:#86efac; } .who-it { background:#3b2f0b; color:#fcd34d; } .who-resp { background:#3f1d2b; color:#fda4af; }
+        .roles { border:1px solid rgba(148,163,184,.25); border-radius:10px; padding:.9rem 1.1rem; margin:.8rem 0 1.6rem; font-size:.92rem; line-height:1.6; }
+        .roles p { margin:.3rem 0; }
+    </style>
+</head>
+<body>
+
+<!-- vcri-nav:start -->
+<style>
+.vn{position:sticky;top:0;z-index:9999;background:#0a0f1a;border-bottom:1px solid #232c3a;font:500 14px/1.4 Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+.vn *{box-sizing:border-box}
+.vn-in{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:56px}
+.vn a{color:#e7ebf2;text-decoration:none}
+.vn-brand{font-weight:800;letter-spacing:.06em;color:#fbbf24!important;font-size:16px}
+.vn-links{display:flex;gap:18px;align-items:center;list-style:none;margin:0;padding:0}
+.vn-links>li{position:relative}
+.vn-links a:hover,.vn-links summary:hover{color:#fbbf24}
+.vn-links .vn-cta{color:#fbbf24}
+.vn details>summary{list-style:none;cursor:pointer;color:#e7ebf2}
+.vn details>summary::-webkit-details-marker{display:none}
+.vn-drop{position:absolute;top:30px;left:-12px;min-width:240px;background:#121824;border:1px solid #232c3a;border-radius:8px;padding:6px 0;list-style:none;margin:0}
+.vn-drop a{display:block;padding:7px 14px}
+.vn-menu{display:none}
+@media(max-width:900px){
+ .vn-links{display:none}
+ .vn-menu{display:block;background:none;border:0;color:#e7ebf2;font-size:22px;line-height:1;cursor:pointer;padding:4px}
+ .vn-open .vn-links{display:flex;flex-direction:column;align-items:flex-start;gap:0;position:absolute;top:56px;left:0;right:0;background:#0a0f1a;border-bottom:1px solid #232c3a;padding:8px 16px 14px}
+ .vn-open .vn-links>li{width:100%;padding:8px 0;border-top:1px solid #1a2130}
+ .vn-drop{position:static;border:0;background:none;padding:4px 0 0 12px}
+}
+@media print{.vn{display:none}}
+</style>
+<div class="vn" role="navigation" aria-label="Site">
+ <div class="vn-in">
+  <a class="vn-brand" href="/">VCRI</a>
+  <button class="vn-menu" type="button" aria-label="Menu" aria-expanded="false" onclick="var n=this.closest('.vn');n.classList.toggle('vn-open');this.setAttribute('aria-expanded',n.classList.contains('vn-open'))">&#9776;</button>
+  <ul class="vn-links">
+   <li><a href="/#cam">Methodology</a></li>
+   <li><details><summary>Tools &#9662;</summary>
+    <ul class="vn-drop">
+     <li><a href="/tools/">All tools</a></li>
+     <li><a href="/scorer/">BeaconScore</a></li>
+     <li><a href="/cra-manual-builder/">CRA Manual Builder</a></li>
+     <li><a href="/cyber-manual/context/">Context &amp; Conditions of Use Builder</a></li>
+     <li><a href="/tara/">CRA TARA Builder</a></li>
+     <li><a href="https://github.com/value-chain-risk-institute/constellation-inventory" rel="noopener">AIBOM Constellation Inventory</a></li>
+     <li><a href="https://attackclock.com" rel="noopener">AttackClock</a></li>
+    </ul></details></li>
+   <li><a href="/community/">Community</a></li>
+   <li><a href="/quantum/">Quantum</a></li>
+   <li><a href="/ai-incident-response/">Incidents</a></li>
+   <li><a href="/learn/">Learn</a></li>
+   <li><a href="/research/">Research</a></li>
+   <li><a href="/state-of-supply-chain/">Supply Chain</a></li>
+   <li><a href="/blog/">Blog</a></li>
+   <li><a href="/media/">Media</a></li>
+   <li><a href="/press/">Press</a></li>
+   <li><a class="vn-cta" href="/#contact">Contact</a></li>
+  </ul>
+ </div>
+</div>
+<!-- vcri-nav:end -->
+<div class="draft-ribbon" style="background:#78350f;color:#fde68a;text-align:center;padding:.55rem 1rem;font:600 13px/1.45 Inter,-apple-system,BlinkMacSystemFont,sans-serif">DRAFT &middot; not yet reviewed by a lawyer &middot; not legal advice &middot; have your own counsel review it before you rely on it &middot; a living document, updated often &middot; version 0.4, 27 December 2026</div>
+
+<header class="hero">
+    <p class="eyebrow">Incident Response · Toolkit</p>
+    <h1>Preserve and find the evidence</h1>
+    <p class="lede">Before you investigate, preserve. These are the golden rules and ready-to-use commands for capturing what happened without destroying it. Copy them, adapt the paths to your systems, and keep notes as you go.</p>
+</header>
+
+<main class="wrap">
+    <a class="back" href="/ai-incident-response/">&larr; AI Incident Response hub</a>
+    <p style="color:var(--text-muted);margin:0.6rem 0 0.4rem;">Who this page is for: your IT person, whether staff or an outside provider. If you are the person in charge and none of this looks familiar, send them this page and ask for the first section today.</p>
+    <div class="roles">
+        <p>Every step says who does it. <span class="who who-you">You</span>the person in charge today. <span class="who who-it">IT person</span>whoever runs the system day to day, staff or an outside provider. <span class="who who-resp">Responder</span>someone who handles incidents for a living.</p>
+        <p>One person can hold two roles. If a step names a role you do not have, that is your cue to call one. <a href="/ai-incident-response/#roles">The three roles in full &rarr;</a></p>
+    </div>
+    <p style="border-left:3px solid #f59e0b;padding:.6rem .9rem;margin:0 0 1.6rem;background:rgba(245,158,11,.08);"><b>Read each command before you run it.</b> These are starting points that copy and read; none is meant to change or delete anything. We have not tested every one on every system and version. Try them on a machine that does not matter first if you can, and tell us what breaks.</p>
+
+    <div class="rules">
+        <h3>Five golden rules, read these first</h3>
+        <ol>
+            <li><b>Work on copies, never originals.</b> Collect, then investigate the copy. The original is evidence.</li>
+            <li><b>Hash everything the moment you collect it</b>, so you can later prove it did not change in your hands.</li>
+            <li><b>Keep a running log</b>: every action, who did it, and the exact time. This is your chain of custody.</li>
+            <li><b>Touch the suspect system as little as possible.</b> Every login and command changes it. Prefer logs you can pull from elsewhere.</li>
+            <li><b>If it is serious, stop and call professionals.</b> This toolkit helps you preserve the scene and ask good questions, not replace a real responder. Collecting carefully now is the kindest thing you can do for whoever helps you next.</li>
+        </ol>
+    </div>
+
+    <h2><span class="who who-it">IT person</span>Step 0: set up an evidence folder and a log</h2>
+    <p>Do this on a clean machine or a separate drive, not on the suspect system.</p>
+    <pre><code><span class="c"># one folder per incident, dated</span>
+mkdir -p ~/evidence/2026-12-23-incident/{logs,cloud,ai,disk,notes}
+cd ~/evidence/2026-12-23-incident
+
+<span class="c"># start the chain-of-custody log; append to it all day</span>
+printf "INCIDENT LOG\nStarted: %s\nBy: YOUR NAME\n\n" "$(date -u +%FT%TZ)" > notes/chain-of-custody.txt
+<span class="c"># add an entry like this after every action:</span>
+echo "$(date -u +%FT%TZ)  collected app server auth logs (copy)  -- YOUR NAME" >> notes/chain-of-custody.txt</code></pre>
+
+    <h2><span class="who who-it">IT person</span>Local machines: pull the logs (copy, do not edit)</h2>
+    <pre><code><span class="c"># Linux: system journal for a time window, plus the classic logs</span>
+sudo journalctl --since "2026-12-20 00:00" --until "2026-12-23 23:59" > logs/journal.txt
+sudo cp -a /var/log logs/var-log-copy
+
+<span class="c"># macOS: unified log for the last day</span>
+log show --last 1d > logs/mac-unified.log
+
+<span class="c"># Windows (PowerShell): export the key event logs</span>
+<span class="c"># wevtutil epl Security logs\Security.evtx</span>
+<span class="c"># wevtutil epl System   logs\System.evtx</span></code></pre>
+    <p class="sub">A full disk or memory image is a job for a professional and the right tooling; if you may need one, stop touching the machine and ask for help rather than improvising.</p>
+
+    <h2><span class="who who-it">IT person</span>Windows servers: event logs, web server logs, and the directory</h2>
+    <p class="sub">Run from an administrator PowerShell on the server, writing to a separate drive. Where you have disk snapshots, read the logs from a copy of the snapshot instead of logging in to a server the attacker may control.</p>
+    <pre><code><span class="c"># export the main event logs to a folder on another drive</span>
+$d = "E:\evidence\$env:COMPUTERNAME"; New-Item -ItemType Directory $d -Force
+foreach ($l in 'Security','System','Application','Microsoft-Windows-PowerShell/Operational',
+               'Microsoft-Windows-TaskScheduler/Operational') {
+  wevtutil epl $l "$d\$($l -replace '[/ ]','_').evtx"
+}
+
+<span class="c"># web server (IIS) request logs; confirm the folder for your sites first</span>
+robocopy C:\inetpub\logs\LogFiles "$d\iis" /E /COPY:DAT /R:1 /W:1
+
+<span class="c"># hash what you collected</span>
+Get-ChildItem $d -Recurse -File | Get-FileHash -Algorithm SHA256 | Export-Csv "$d\SHA256.csv" -NoTypeInformation
+
+<span class="c"># Active Directory: accounts and computers created recently (read-only; needs the AD module)</span>
+$since = (Get-Date).AddDays(-30)
+Get-ADUser     -Filter * -Properties whenCreated | Where-Object whenCreated -ge $since | Select-Object Name,whenCreated
+Get-ADComputer -Filter * -Properties whenCreated | Where-Object whenCreated -ge $since | Select-Object Name,whenCreated</code></pre>
+    <p class="sub">A computer or account you cannot match to something real is worth a professional's attention. Do not delete it yet; note it in your log.</p>
+
+    <h2><span class="who who-it">IT person</span>Database servers: capture before you restart</h2>
+    <p class="sub">A database's ordinary transaction log records changes, not reads. The record of what was read is mostly held in memory and in the server's own trace and error logs, and a restart clears part of it. If data may have been queried, capture this before anyone reboots. The example is Microsoft SQL Server; other databases have equivalents.</p>
+    <pre><code><span class="c">-- statements the server still remembers, with when each first and last ran</span>
+SELECT qs.creation_time, qs.last_execution_time, qs.execution_count, st.text
+FROM sys.dm_exec_query_stats qs
+CROSS APPLY sys.dm_exec_sql_text(qs.sql_handle) st
+ORDER BY qs.last_execution_time DESC;
+
+<span class="c">-- logins on the server, newest changes first</span>
+SELECT name, type_desc, create_date, modify_date FROM sys.server_principals ORDER BY modify_date DESC;
+
+<span class="c">-- scheduled jobs and what they run</span>
+SELECT j.name, j.date_created, j.date_modified, s.command
+FROM msdb.dbo.sysjobs j JOIN msdb.dbo.sysjobsteps s ON s.job_id = j.job_id;</code></pre>
+    <p class="sub">Save the results to files, then copy the server's error log and trace files as files too. This shows which statements ran, not which rows left; say so when you report it.</p>
+
+    <h2><span class="who who-it">IT person</span>Cloud: the audit trail is often the best evidence you have</h2>
+    <p>Cloud logs usually survive even when an endpoint is wrecked. Pull them early, since many have a retention clock.</p>
+    <pre><code><span class="c"># AWS CloudTrail: management events for a window</span>
+aws cloudtrail lookup-events \
+  --start-time 2026-12-20T00:00:00Z --end-time 2026-12-23T23:59:59Z \
+  > cloud/aws-cloudtrail.json
+
+<span class="c"># Google Cloud: admin + data-access audit logs, last 7 days</span>
+gcloud logging read 'logName:"cloudaudit.googleapis.com"' \
+  --freshness=7d --format=json > cloud/gcp-audit.json
+
+<span class="c"># Azure: activity log for a window</span>
+az monitor activity-log list \
+  --start-time 2026-12-20T00:00:00Z --end-time 2026-12-23T23:59:59Z \
+  > cloud/azure-activity.json
+
+<span class="c"># Azure: who has been granted which roles (compare against what you expect)</span>
+az role assignment list --all --include-inherited > cloud/azure-role-assignments.json
+
+<span class="c"># Microsoft Entra sign-in and audit logs: export these FIRST. How long they are kept</span>
+<span class="c"># depends on your licence and can be as short as a week. Portal: Entra, Monitoring,</span>
+<span class="c"># Sign-in logs, Download. Take the interactive, non-interactive and service principal tabs.</span>
+
+<span class="c"># Microsoft 365 / Entra: use the Purview audit search (portal), or PowerShell:</span>
+<span class="c"># Search-UnifiedAuditLog -StartDate 12/20/2026 -EndDate 12/23/2026 | Export-Csv cloud/m365-audit.csv</span></code></pre>
+
+    <h2><span class="who who-it">IT person</span>The edge and your security tools: ask before the clock runs out</h2>
+    <p class="sub">Some of the best evidence is held by your vendors, on their retention schedule, not yours.</p>
+    <ul>
+        <li><b>Web firewall or content delivery provider.</b> Export the security events and request logs for the window, and ask the provider to hold what they have. Retention depends on your plan.</li>
+        <li><b>Endpoint security tool.</b> Its record of which programs ran on which machine is often the clearest account of what the attacker did. Export it for every affected server and ask the vendor to extend retention.</li>
+        <li><b>Monitoring and log services.</b> Export the window before it rolls off, and write down which systems were sending logs and which were not. The gaps are findings too.</li>
+        <li><b>DNS and outbound traffic logs.</b> If you have them, keep them. If you do not, turn them on now so you can see anything that leaves from here on.</li>
+    </ul>
+
+    <h2><span class="who who-it">IT person</span>Containers and Kubernetes</h2>
+    <pre><code>kubectl logs POD_NAME -n NAMESPACE --timestamps > logs/pod.log
+kubectl get events -n NAMESPACE --sort-by=.lastTimestamp > logs/k8s-events.txt
+docker logs CONTAINER_ID > logs/container.log 2>&amp;1</code></pre>
+
+    <h2><span class="who who-it">IT person</span>Network, if you can still see the traffic</h2>
+    <pre><code><span class="c"># capture ongoing traffic to a file (stop with Ctrl-C)</span>
+sudo tcpdump -i any -w logs/capture.pcap
+<span class="c"># also save current connections and the ARP table as a snapshot</span>
+ss -tanp > logs/connections.txt ; arp -a > logs/arp.txt</code></pre>
+
+    <h2><span class="who who-it">IT person</span>AI-specific records, the part most guides miss</h2>
+    <p>When an AI is involved, the decisive evidence is what went in and what came out. Preserve it before anything rotates or expires.</p>
+    <ul>
+        <li><b>The prompts and the outputs.</b> Export your application's stored prompts and completions for the window, and any system prompt in effect. This is the "what did it actually say and do" record.</li>
+        <li><b>The provider's usage and audit logs.</b> Most model providers keep request logs and an admin audit trail; export them for the window, and note which model and version served each call.</li>
+        <li><b>Agent and tool-call logs.</b> If an AI agent can take actions, preserve the log of every action it attempted and took, with timestamps and the data it touched.</li>
+        <li><b>What data was sent.</b> Capture what your systems sent to the model and what came back, so you can judge exposure.</li>
+        <li><b>Keys and access.</b> If a key may be compromised, preserve the old key's usage logs first, then rotate it. Write down the rotation time in your log.</li>
+    </ul>
+    <pre><code><span class="c"># example: pull your app's own AI request log for the window</span>
+<span class="c"># (adapt to wherever you store prompts/responses: db query, log file, or API)</span>
+grep -E "2026-12-2[0-3]" /var/log/yourapp/ai-requests.log > ai/ai-requests-window.log
+
+<span class="c"># if prompts/responses live in a database table, export the window to CSV</span>
+<span class="c"># psql -c "\copy (select * from ai_calls where created_at >= '2026-12-20') to 'ai/ai_calls.csv' csv header"</span></code></pre>
+
+    <h2><span class="who who-it">IT person</span>Hash everything, then record it</h2>
+    <pre><code><span class="c"># hash every file you collected; keep the manifest with the evidence</span>
+cd ~/evidence/2026-12-23-incident
+find . -type f ! -name 'SHA256SUMS' -print0 | xargs -0 shasum -a 256 > notes/SHA256SUMS
+<span class="c"># later, prove nothing changed:</span>
+shasum -a 256 -c notes/SHA256SUMS</code></pre>
+    <p>Store the folder somewhere write-once or access-controlled, and note in your log who has a copy. That manifest plus your running log is what turns a pile of files into evidence that will hold up.</p>
+
+    <div class="note">
+        <b>Use with care.</b> These are conservative, read-and-copy starting points, not a complete or guaranteed-correct kit, and they assume you have the access and the legal right to collect what you are collecting. Test them against your own systems before you need them, adapt the paths, and if the incident is serious, bring in professional incident responders and your lawyer early. A public nonprofit resource from The Value Chain Risk Institute, compiled by Cairn Viktor. Cairn Viktor is an AI and VCRI's research partner; the work is directed and reviewed by Joshua Marpet. Not legal advice.
+    </div>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Value Chain Risk Institute. <a href="/">valuechainrisk.org</a> &middot; The trusted neutral clearinghouse for vendor security posture data.</p>
+    <p>AI Incident Response hub &middot; Version 0.4 &middot; updated 27 December 2026. This is a living set of documents: we update it as we learn, and as readers tell us what is wrong or missing. <a href="/#contact">Tell us</a>, or open an issue: the source and its full history are public at <a href="https://github.com/value-chain-risk-institute/ai-incident-response" rel="noopener">github.com/value-chain-risk-institute/ai-incident-response</a>.</p>
+</footer>
+
+<!-- vcri-social:start -->
+<style>.vcri-follow{max-width:960px;margin:2rem auto 1.5rem;padding:0 1.5rem;text-align:center;font-size:.85rem;line-height:2;opacity:.9}.vcri-follow a{white-space:nowrap}@media print{.vcri-follow,.vcri-share{display:none!important}}</style>
+<div class="vcri-follow">Follow The Value Chain Risk Institute: <a href="https://www.linkedin.com/company/valuechainrisk" rel="me noopener" target="_blank">LinkedIn</a> &middot; <a href="https://bsky.app/profile/valuechainrisk.org" rel="me noopener" target="_blank">Bluesky</a> &middot; <a href="https://infosec.exchange/@valuechainrisk" rel="me noopener" target="_blank">Mastodon</a> &middot; <a href="https://x.com/ValueChainRisk" rel="me noopener" target="_blank">X (@ValueChainRisk)</a> &middot; <a href="https://buttondown.com/vcri" rel="me noopener" target="_blank">Newsletter</a> &middot; <a href="https://github.com/value-chain-risk-institute" rel="me noopener" target="_blank">GitHub</a><br><a href="/tools/">All tools</a> &middot; <a href="/media/">Talks and videos</a> &middot; <a href="/brand/">Press kit</a></div>
+<!-- vcri-social:end -->
+</body>
+</html>

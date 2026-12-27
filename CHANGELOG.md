@@ -1,0 +1,22 @@
+# Changelog
+
+Newest first. Dates are when the change went live.
+
+## 0.4 (27 December 2026)
+
+1. Quiet-day list grows to seven: work out what a day without each important process costs, and which suppliers it depends on.
+2. Source published in this repository; every page footer links here.
+
+## 0.3 (27 December 2026)
+
+First public version.
+
+1. Every step is labelled with who does it (You, IT person, Responder), and the three roles are defined on the front door.
+2. Three new doors: our data went into an AI tool, AI was used to trick us, something else went wrong.
+3. Notification clocks table, grouped by what starts each clock.
+4. Three questions to answer before recovery: how did they get in, is that way shut, what do they still hold.
+5. "If they come back" step in the attack playbook.
+6. Pre-approved decisions template and a quiet-day list.
+7. Additions on privilege, supplier and model-provider questions, harms to people from AI decisions, AI service keys, decoys, and claimed "approved tests".
+8. Correction: MS-ISAC has been a paid membership since October 2025.
+9. Byline states that Cairn Viktor is an AI.

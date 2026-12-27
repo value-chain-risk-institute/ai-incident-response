@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<!-- AI Incident Response hub, The Value Chain Risk Institute. Public draft. Not legal advice. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plans, Policies, and Notification Templates · AI Incident Response · VCRI</title>
+    <meta name="description" content="Copy-and-adapt skeletons for a small team: a one-page incident response plan, a running log, a contact sheet, notification drafts, and a vendor incident notice. Free and vendor-neutral.">
+    <meta name="author" content="Value Chain Risk Institute">
+    <link rel="canonical" href="https://valuechainrisk.org/ai-incident-response/policies/">
+    <meta property="og:title" content="Plans, policies, and notification templates">
+    <meta property="og:description" content="Copy-and-adapt skeletons: a one-page IR plan, a running log, a contact sheet, notification drafts, and a vendor incident notice.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://valuechainrisk.org/ai-incident-response/policies/">
+    <meta property="og:site_name" content="Value Chain Risk Institute">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-primary:#0a0f1a; --bg-secondary:#111827; --bg-card:#1a2235; --text-primary:#f0f4f8; --text-secondary:#94a3b8; --text-muted:#64748b; --accent-blue-light:#60a5fa; --accent-gold:#f59e0b; --accent-gold-light:#fbbf24; --accent-purple:#a78bfa; --accent-red:#f87171; --accent-green:#34d399; --border-subtle:rgba(148,163,184,0.15); }
+        html { scroll-behavior: smooth; }
+        body { font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg-primary); color:var(--text-primary); line-height:1.7; -webkit-font-smoothing:antialiased; }
+        a { color: var(--accent-blue-light); }
+        .hero { max-width:820px; margin:0 auto; padding:8rem 2rem 1rem; }
+        .eyebrow { font-size:0.8rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-purple); margin-bottom:1rem; }
+        h1 { font-size:clamp(1.8rem,4.5vw,2.6rem); line-height:1.15; font-weight:800; letter-spacing:-0.02em; margin-bottom:1.25rem; }
+        .lede { font-size:1.15rem; color:var(--text-secondary); margin-bottom:1rem; }
+        .wrap { max-width:820px; margin:0 auto; padding:1rem 2rem 4rem; }
+        h2 { font-size:1.35rem; font-weight:700; margin:2.5rem 0 0.8rem; }
+        p { color: var(--text-secondary); margin-bottom:1rem; }
+        .back { display:inline-block; color:var(--accent-blue-light); text-decoration:none; font-size:0.9rem; margin-bottom:0.5rem; }
+        .warn { background:rgba(245,158,11,0.08); border-left:4px solid var(--accent-gold); border-radius:0 10px 10px 0; padding:1.1rem 1.4rem; margin:1.2rem 0; color:var(--text-secondary); font-size:0.95rem; }
+        .warn b { color:var(--accent-gold-light); }
+        .tmpl { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:12px; padding:1.3rem 1.5rem; margin:0 0 1.2rem; }
+        .tmpl-head { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:0.6rem; }
+        .tmpl-head h3 { font-size:1.08rem; color:var(--text-primary); margin:0; }
+        .copy { background:var(--accent-purple); color:#0a0f1a; border:0; border-radius:7px; padding:0.4rem 0.85rem; font-size:0.8rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+        .copy:hover { opacity:0.9; }
+        .tmpl pre { white-space:pre-wrap; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.85rem; line-height:1.6; color:#d6e2f0; background:#0d1320; border:1px solid var(--border-subtle); border-radius:8px; padding:1rem 1.2rem; margin:0; overflow-x:auto; }
+        .note { background:var(--bg-secondary); border:1px solid var(--border-subtle); border-radius:10px; padding:1.25rem 1.5rem; margin:2.5rem 0 0; font-size:0.92rem; color:var(--text-muted); }
+        .note b { color:var(--text-secondary); } .note a { color:var(--accent-blue-light); }
+        footer { background:var(--bg-secondary); border-top:1px solid var(--border-subtle); padding:3rem 2rem; text-align:center; color:var(--text-muted); font-size:0.875rem; margin-top:3rem; }
+        footer a { color:var(--accent-blue-light); text-decoration:none; }
+        @media (max-width:640px){ .hero{padding:7rem 1.25rem 1rem;} .wrap{padding:1rem 1.25rem 3rem;} .tmpl-head{flex-direction:column;align-items:flex-start;} }
+        /* roles */
+        .who { display:inline-block; font:700 0.68rem/1 Inter,sans-serif; letter-spacing:.04em; text-transform:uppercase; padding:.24rem .45rem; border-radius:4px; margin-right:.5rem; vertical-align:.1em; white-space:nowrap; }
+        .who-you { background:#123524; color:#86efac; } .who-it { background:#3b2f0b; color:#fcd34d; } .who-resp { background:#3f1d2b; color:#fda4af; }
+        .roles { border:1px solid rgba(148,163,184,.25); border-radius:10px; padding:.9rem 1.1rem; margin:.8rem 0 1.6rem; font-size:.92rem; line-height:1.6; }
+        .roles p { margin:.3rem 0; }
+    </style>
+</head>
+<body>
+
+<!-- vcri-nav:start -->
+<style>
+.vn{position:sticky;top:0;z-index:9999;background:#0a0f1a;border-bottom:1px solid #232c3a;font:500 14px/1.4 Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+.vn *{box-sizing:border-box}
+.vn-in{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:56px}
+.vn a{color:#e7ebf2;text-decoration:none}
+.vn-brand{font-weight:800;letter-spacing:.06em;color:#fbbf24!important;font-size:16px}
+.vn-links{display:flex;gap:18px;align-items:center;list-style:none;margin:0;padding:0}
+.vn-links>li{position:relative}
+.vn-links a:hover,.vn-links summary:hover{color:#fbbf24}
+.vn-links .vn-cta{color:#fbbf24}
+.vn details>summary{list-style:none;cursor:pointer;color:#e7ebf2}
+.vn details>summary::-webkit-details-marker{display:none}
+.vn-drop{position:absolute;top:30px;left:-12px;min-width:240px;background:#121824;border:1px solid #232c3a;border-radius:8px;padding:6px 0;list-style:none;margin:0}
+.vn-drop a{display:block;padding:7px 14px}
+.vn-menu{display:none}
+@media(max-width:900px){
+ .vn-links{display:none}
+ .vn-menu{display:block;background:none;border:0;color:#e7ebf2;font-size:22px;line-height:1;cursor:pointer;padding:4px}
+ .vn-open .vn-links{display:flex;flex-direction:column;align-items:flex-start;gap:0;position:absolute;top:56px;left:0;right:0;background:#0a0f1a;border-bottom:1px solid #232c3a;padding:8px 16px 14px}
+ .vn-open .vn-links>li{width:100%;padding:8px 0;border-top:1px solid #1a2130}
+ .vn-drop{position:static;border:0;background:none;padding:4px 0 0 12px}
+}
+@media print{.vn{display:none}}
+</style>
+<div class="vn" role="navigation" aria-label="Site">
+ <div class="vn-in">
+  <a class="vn-brand" href="/">VCRI</a>
+  <button class="vn-menu" type="button" aria-label="Menu" aria-expanded="false" onclick="var n=this.closest('.vn');n.classList.toggle('vn-open');this.setAttribute('aria-expanded',n.classList.contains('vn-open'))">&#9776;</button>
+  <ul class="vn-links">
+   <li><a href="/#cam">Methodology</a></li>
+   <li><details><summary>Tools &#9662;</summary>
+    <ul class="vn-drop">
+     <li><a href="/tools/">All tools</a></li>
+     <li><a href="/scorer/">BeaconScore</a></li>
+     <li><a href="/cra-manual-builder/">CRA Manual Builder</a></li>
+     <li><a href="/cyber-manual/context/">Context &amp; Conditions of Use Builder</a></li>
+     <li><a href="/tara/">CRA TARA Builder</a></li>
+     <li><a href="https://github.com/value-chain-risk-institute/constellation-inventory" rel="noopener">AIBOM Constellation Inventory</a></li>
+     <li><a href="https://attackclock.com" rel="noopener">AttackClock</a></li>
+    </ul></details></li>
+   <li><a href="/community/">Community</a></li>
+   <li><a href="/quantum/">Quantum</a></li>
+   <li><a href="/ai-incident-response/">Incidents</a></li>
+   <li><a href="/learn/">Learn</a></li>
+   <li><a href="/research/">Research</a></li>
+   <li><a href="/state-of-supply-chain/">Supply Chain</a></li>
+   <li><a href="/blog/">Blog</a></li>
+   <li><a href="/media/">Media</a></li>
+   <li><a href="/press/">Press</a></li>
+   <li><a class="vn-cta" href="/#contact">Contact</a></li>
+  </ul>
+ </div>
+</div>
+<!-- vcri-nav:end -->
+<div class="draft-ribbon" style="background:#78350f;color:#fde68a;text-align:center;padding:.55rem 1rem;font:600 13px/1.45 Inter,-apple-system,BlinkMacSystemFont,sans-serif">DRAFT &middot; not yet reviewed by a lawyer &middot; not legal advice &middot; have your own counsel review it before you rely on it &middot; a living document, updated often &middot; version 0.4, 27 December 2026</div>
+
+<header class="hero">
+    <p class="eyebrow">Incident Response · Plans &amp; templates</p>
+    <h1>Plans, policies, and notification templates</h1>
+    <p class="lede">Fill these in before you need them, and keep a copy somewhere everyone can reach in a crisis, not only on the server that may be down. Each is a starting skeleton to adapt, with the brackets replaced by your details.</p>
+</header>
+
+<main class="wrap">
+    <a class="back" href="/ai-incident-response/">&larr; AI Incident Response hub</a>
+    <p style="color:var(--text-muted);margin:0.6rem 0 0.4rem;">Who this page is for: the person in charge. These are yours to fill in and sign; your lawyer reads anything that goes outside.</p>
+    <div class="roles">
+        <p>Every step says who does it. <span class="who who-you">You</span>the person in charge today. <span class="who who-it">IT person</span>whoever runs the system day to day, staff or an outside provider. <span class="who who-resp">Responder</span>someone who handles incidents for a living.</p>
+        <p>One person can hold two roles. If a step names a role you do not have, that is your cue to call one. <a href="/ai-incident-response/#roles">The three roles in full &rarr;</a></p>
+    </div>
+
+    <h2 id="quiet-day">Nothing wrong yet? Seven things for a quiet day</h2>
+    <p>You do not need a security program to be ready for a bad day. These seven take an afternoon or two, and each one changes how the bad day goes.</p>
+    <ol style="margin:0 0 1.5rem 1.3rem;line-height:1.7;">
+        <li>Fill in the contact sheet (template 3), and keep a printed copy.</li>
+        <li>Sign the page of decisions you have already made (template 6).</li>
+        <li>Find out who will actually pick up: ask your insurer and your IT provider, today, who responds to an incident and how fast.</li>
+        <li>Ask your IT person how long your sign-in and cloud logs are kept, and have them kept longer if the answer is days.</li>
+        <li>Ask your IT person to plant one decoy: an administrator account nobody uses, with an alert to a person if it is ever touched.</li>
+        <li>List every AI tool your people use, including the ones built into software you already pay for. Next to each, write who can turn it off and how. You cannot stop what you do not know you are running.</li>
+        <li>Work out what a day without each important process costs you: orders not taken, people who cannot work, promises to customers you would miss. Then write down which outside suppliers each process depends on. Do it now, as ordinary planning, with whoever runs the money. On the bad day your leaders will already know the number, and nobody will have to estimate it in the middle of an incident. A process that is costly when it stops, and that rests on one supplier, tells you which supplier to look at first. That number is also where <a href="/scorer/">BeaconScore</a>, our open scorer, begins: it sets what a day down costs beside a rating of the supplier the process depends on.</li>
+    </ol>
+
+    <div class="warn"><b>Before you send anything outward.</b> These are drafting aids, not legal advice. Anything that goes to customers, partners, or regulators goes through your lawyer first: whether you must send it, to whom, and by when are legal questions, and the wording matters. The internal and preparation templates you can adapt freely.</div>
+
+    <h2>1. One-page incident response plan <span class="who who-you">You</span></h2>
+    <p>The whole plan on one page, so it actually gets read. Keep it with the contact sheet.</p>
+    <div class="tmpl">
+        <div class="tmpl-head"><h3>Incident response plan</h3><button class="copy" type="button">Copy</button></div>
+        <pre>[ORGANIZATION] INCIDENT RESPONSE PLAN
+Last reviewed: [DATE]     Owner: [NAME, ROLE]
+
+1. WHAT THIS IS FOR
+   How we respond when something goes wrong: an attack, a breach,
+   or an AI (ours or a vendor's) causing harm.
+
+2. WHO DECIDES (the incident lead)
+   Primary: [NAME, ROLE, phone]
+   Backup:  [NAME, ROLE, phone]
+   The incident lead runs the response and is the single decision-maker.
+
+3. THE FIRST THREE THINGS, ALWAYS
+   a. Do not destroy anything. Isolate; do not wipe or power off.
+   b. Start the running log (time, what we saw, what we did).
+   c. Get the incident lead, IT/[MSP], and [COUNSEL] aware.
+
+4. HOW BAD IS IT (this sets our speed)
+   Level 1 - minutes - drop everything; emergency procedures; call
+             insurer + counsel + professional responders now.
+   Level 2 - hours  - serious; senior people on it today.
+   Level 3 - days   - manageable; assigned owner; normal hours.
+   When unsure, round up. Re-rate as we learn.
+
+5. WHO WE CALL (see the contact sheet)
+   Counsel, cyber-insurer, IT/MSP, key vendors, law enforcement, PR.
+   Counsel decides whether, whom, and when we notify. Not us.
+
+6. AFTER
+   Within [N] business days: what happened, what we changed, and which
+   of our obligations it tested. File it. Update this plan.</pre>
+    </div>
+
+    <h2>2. Incident running log <span class="who who-you">You</span></h2>
+    <p>Start this in the first minute and keep it going. It is your timeline and your chain of custody. Write what you saw and what you did, with times. Leave out guesses about cause and blame: this log may be read later by a regulator, an insurer, or the other side in a lawsuit. Ask your lawyer early how they want it kept.</p>
+    <div class="tmpl">
+        <div class="tmpl-head"><h3>Running log</h3><button class="copy" type="button">Copy</button></div>
+        <pre>INCIDENT RUNNING LOG
+Incident: [SHORT NAME]   Started: [DATE/TIME]   Lead: [NAME]
+Severity (current): Level [1 / 2 / 3]
+
+TIME (UTC)         WHO          WHAT WE SAW / WHAT WE DID
+-----------------  -----------  ------------------------------------------
+[YYYY-MM-DD HH:MM] [NAME]       [Saw X / Did Y / Called Z]
+[ ...            ] [ ...      ] [ ...                                     ]
+
+One line per action. Never delete a line; if something was wrong, add a
+correcting line below it. This record is evidence, so keep it honest and
+keep it timed.</pre>
+    </div>
+
+    <h2>3. Who-we-call contact sheet <span class="who who-you">You</span></h2>
+    <p>Fill this in now. In a real incident you will not want to be searching for a phone number.</p>
+    <div class="tmpl">
+        <div class="tmpl-head"><h3>Contact sheet</h3><button class="copy" type="button">Copy</button></div>
+        <pre>INCIDENT CONTACT SHEET   (fill in before you need it)
+Last reviewed: [DATE]
+
+Incident lead:         [NAME]  [phone]  [email]
+Backup lead:           [NAME]  [phone]  [email]
+Legal counsel:         [FIRM / NAME]  [phone]  [email]
+Cyber-insurer:         [CARRIER]  [policy #]  [24-hour claims line]
+IT / MSP:              [COMPANY]  [phone]  [email]
+Key AI / data vendors: [VENDOR]  [incident contact]  [phone / email]
+Law enforcement:       FBI IC3 - ic3.gov    [local field office]
+Comms / PR:            [NAME or firm]  [phone]
+Bank (if money moved): [NAME]  [fraud line]</pre>
+    </div>
+
+    <h2>4. Notification drafts <span class="who who-you">You</span></h2>
+    <p>Skeletons only. The internal note you can send on your own judgment; the customer and regulator notices wait for counsel.</p>
+    <div class="tmpl">
+        <div class="tmpl-head"><h3>Notification statements</h3><button class="copy" type="button">Copy</button></div>
+        <pre>NOTIFICATION DRAFTS   (counsel approves B and C before anything goes out)
+
+[A] INTERNAL HOLDING NOTE (to staff)
+We are aware of [a security issue / a problem with (system)] and are
+responding. For now: [do X / do not do Y]. Send any questions to [NAME],
+and do not discuss this outside the company. More to follow by [TIME].
+
+[B] CUSTOMER / USER NOTICE (only if and when counsel says to send it)
+On [DATE] we learned of [plain description]. [What was, and was not,
+affected.] [What we have done.] [What you should do, if anything, and by
+when.] [How to reach us.] We take this seriously and are sorry for [...].
+
+[C] REGULATOR NOTICE
+Use the specific form, contents, and deadline your counsel identifies for
+your jurisdiction and sector. Do not free-hand this one.
+
+RULE: Nothing in B or C goes out until counsel has approved the wording and
+confirmed the obligation, the recipients, and the deadline.</pre>
+    </div>
+
+    <h2>5. Vendor incident notice <span class="who who-you">You</span></h2>
+    <p>When a supplier's product or AI is the source, open a formal incident with them in writing, and start your clock on their answers.</p>
+    <div class="tmpl">
+        <div class="tmpl-head"><h3>Notice to a vendor</h3><button class="copy" type="button">Copy</button></div>
+        <pre>NOTICE TO VENDOR - OPEN A FORMAL INCIDENT
+To:   [VENDOR incident / security contact]
+From: [YOUR NAME], [ORGANIZATION]
+Date: [DATE / TIME]
+
+We are formally notifying you of a suspected security incident involving
+[your product / the (feature) integration] and are opening an incident on
+our side as of [TIME].
+
+Please confirm within [24 hours]:
+  1. A named contact and a channel for this incident.
+  2. What of our data was, or may have been, involved, and over what window.
+  3. Whether any of our customers' data is affected.
+  4. What you have done to contain it, and when.
+  5. The incident, breach-notification, and data-handling terms you consider
+     to apply under our agreement dated [DATE].
+  6. Which of your own suppliers were involved, including the provider of
+     any AI model behind your product, and what they have told you.
+  7. Whether this affects only us or other customers of yours as well.
+
+Please preserve all relevant logs. We are preserving ours.
+
+[NAME, ROLE]
+[contact]</pre>
+    </div>
+
+    <h2 id="decided">6. Decisions we have already made <span class="who who-you">You</span></h2>
+    <p>The slowest part of a fast incident is waiting for permission. Decide now what your people may do without asking, and sign it. A decision made on a quiet day is better than the same decision made at two in the morning.</p>
+    <div class="tmpl">
+        <div class="tmpl-head"><h3>Pre-approved actions</h3><button class="copy" type="button">Copy</button></div>
+        <pre>DECISIONS WE HAVE ALREADY MADE   (approved in advance, for use in an incident)
+Approved by: [NAME, ROLE]      Date: [DATE]      Review by: [DATE]
+
+1. WHO MAY ACT WITHOUT ASKING
+   Primary:   [NAME, ROLE, phone]
+   Alternate: [NAME, ROLE, phone]   (acts if the primary cannot be reached
+                                     within [15] minutes)
+
+2. WHAT THEY MAY DO, WITHOUT FURTHER APPROVAL
+   [ ] Disconnect any single computer or server from the network.
+   [ ] Disable any user or administrator account, including an executive's.
+   [ ] Take [SYSTEM / SERVICE] offline for up to [N] hours.
+   [ ] Block all outbound internet traffic from [SERVERS / OFFICE].
+   [ ] Revoke any key, token, or vendor connection.
+   [ ] Call our responder and our insurer and open a case.
+   Strike out any line you do not approve. Add your own.
+
+3. WHAT STILL NEEDS A CALL FIRST
+   [ ] Shutting down [THE SYSTEM THE BUSINESS CANNOT RUN WITHOUT].
+   [ ] Anything that stops service to customers for more than [N] hours.
+   [ ] Any payment, reply, or contact with an attacker.  (Counsel first.)
+   [ ] Any notice to customers, regulators, or the press.  (Counsel first.)
+
+4. WHAT WE ACCEPT
+   We accept that acting fast will sometimes interrupt something that was
+   fine. For the actions in section 2, that is an approved cost, and the
+   person who acted in good faith will not be blamed for it.
+
+5. AFTERWARD
+   Every action taken under this page goes in the running log with the
+   time, and is reported to [NAME] within [24] hours.
+
+Signed: ______________________   [NAME, ROLE]</pre>
+    </div>
+
+    <div class="note">
+        <b>What this is, and what it is not.</b> A public nonprofit resource from The Value Chain Risk Institute: starting skeletons to adapt, not legal advice, and not a complete compliance program. Whether and when you must notify anyone depends on your data, your contracts, and your jurisdiction, so your lawyer approves any outward notice. Compiled for VCRI by Cairn Viktor. Cairn Viktor is an AI and VCRI's research partner; the work is directed and reviewed by Joshua Marpet.
+    </div>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Value Chain Risk Institute. <a href="/">valuechainrisk.org</a> &middot; The trusted neutral clearinghouse for vendor security posture data.</p>
+    <p>AI Incident Response hub &middot; Version 0.4 &middot; updated 27 December 2026. This is a living set of documents: we update it as we learn, and as readers tell us what is wrong or missing. <a href="/#contact">Tell us</a>, or open an issue: the source and its full history are public at <a href="https://github.com/value-chain-risk-institute/ai-incident-response" rel="noopener">github.com/value-chain-risk-institute/ai-incident-response</a>.</p>
+</footer>
+
+<!-- vcri-social:start -->
+<style>.vcri-follow{max-width:960px;margin:2rem auto 1.5rem;padding:0 1.5rem;text-align:center;font-size:.85rem;line-height:2;opacity:.9}.vcri-follow a{white-space:nowrap}@media print{.vcri-follow,.vcri-share{display:none!important}}</style>
+<div class="vcri-follow">Follow The Value Chain Risk Institute: <a href="https://www.linkedin.com/company/valuechainrisk" rel="me noopener" target="_blank">LinkedIn</a> &middot; <a href="https://bsky.app/profile/valuechainrisk.org" rel="me noopener" target="_blank">Bluesky</a> &middot; <a href="https://infosec.exchange/@valuechainrisk" rel="me noopener" target="_blank">Mastodon</a> &middot; <a href="https://x.com/ValueChainRisk" rel="me noopener" target="_blank">X (@ValueChainRisk)</a> &middot; <a href="https://buttondown.com/vcri" rel="me noopener" target="_blank">Newsletter</a> &middot; <a href="https://github.com/value-chain-risk-institute" rel="me noopener" target="_blank">GitHub</a><br><a href="/tools/">All tools</a> &middot; <a href="/media/">Talks and videos</a> &middot; <a href="/brand/">Press kit</a></div>
+<!-- vcri-social:end -->
+
+<script>
+document.querySelectorAll('.tmpl .copy').forEach(function(b){
+  b.addEventListener('click', function(){
+    var pre = b.closest('.tmpl').querySelector('pre');
+    navigator.clipboard.writeText(pre.textContent).then(function(){
+      var t = b.textContent; b.textContent = 'Copied'; setTimeout(function(){ b.textContent = t; }, 1500);
+    });
+  });
+});
+</script>
+</body>
+</html>

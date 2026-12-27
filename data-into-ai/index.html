@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!-- AI Incident Response hub, The Value Chain Risk Institute. Public draft. Not legal advice. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Data Went Into an AI Tool · AI Incident Response · VCRI</title>
+    <meta name="description" content="Someone pasted confidential data into a public AI tool, or connected one to your files. A calm, ordered playbook: find out what went in, close what can be closed, decide who must be told. Free and vendor-neutral.">
+    <meta name="author" content="Value Chain Risk Institute">
+    <link rel="canonical" href="https://valuechainrisk.org/ai-incident-response/data-into-ai/">
+    <meta property="og:title" content="Our data went into an AI tool">
+    <meta property="og:description" content="Find out exactly what went in, replace exposed passwords and keys, ask the provider to delete, read the terms, and let counsel decide who must be told.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://valuechainrisk.org/ai-incident-response/data-into-ai/">
+    <meta property="og:site_name" content="Value Chain Risk Institute">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-primary:#0a0f1a; --bg-secondary:#111827; --bg-card:#1a2235; --text-primary:#f0f4f8; --text-secondary:#94a3b8; --text-muted:#64748b; --accent-blue-light:#60a5fa; --accent-gold-light:#fbbf24; --accent-purple:#a78bfa; --accent-red:#f87171; --border-subtle:rgba(148,163,184,0.15); }
+        html { scroll-behavior: smooth; }
+        body { font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg-primary); color:var(--text-primary); line-height:1.7; -webkit-font-smoothing:antialiased; }
+        a { color: var(--accent-blue-light); }
+        .hero { max-width:820px; margin:0 auto; padding:8rem 2rem 1rem; }
+        .eyebrow { font-size:0.8rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-blue-light); margin-bottom:1rem; }
+        h1 { font-size:clamp(1.8rem,4.5vw,2.6rem); line-height:1.15; font-weight:800; letter-spacing:-0.02em; margin-bottom:1.25rem; }
+        .lede { font-size:1.15rem; color:var(--text-secondary); margin-bottom:1rem; }
+        .wrap { max-width:820px; margin:0 auto; padding:1rem 2rem 4rem; }
+        h2 { font-size:1.35rem; font-weight:700; margin:2.5rem 0 0.8rem; }
+        p { color: var(--text-secondary); margin-bottom:1rem; }
+        .back { display:inline-block; color:var(--accent-blue-light); text-decoration:none; font-size:0.9rem; margin-bottom:0.5rem; }
+        .step { background:var(--bg-card); border:1px solid var(--border-subtle); border-left:3px solid var(--accent-purple); border-radius:0 10px 10px 0; padding:1.1rem 1.4rem; margin:0 0 0.7rem; }
+        .step h3 { color:var(--text-primary); font-size:1.05rem; margin-bottom:0.35rem; }
+        .step h3 .n { color:var(--accent-purple); font-weight:800; margin-right:0.45rem; }
+        .step p { margin:0 0 0.5rem; font-size:0.97rem; } .step p:last-child { margin-bottom:0; }
+        .step ul { margin:0.2rem 0 0.3rem 1.2rem; color:var(--text-secondary); } .step li { margin-bottom:0.3rem; font-size:0.95rem; }
+        .step.first { border-left-color:var(--accent-red); } .step.first h3, .step.first h3 .n { color:var(--accent-red); }
+        .note { background:var(--bg-secondary); border:1px solid var(--border-subtle); border-radius:10px; padding:1.25rem 1.5rem; margin:2.5rem 0 0; font-size:0.92rem; color:var(--text-muted); }
+        .note b { color:var(--text-secondary); } .note a { color:var(--accent-blue-light); }
+        footer { background:var(--bg-secondary); border-top:1px solid var(--border-subtle); padding:3rem 2rem; text-align:center; color:var(--text-muted); font-size:0.875rem; margin-top:3rem; }
+        footer a { color:var(--accent-blue-light); text-decoration:none; }
+        @media (max-width:640px){ .hero{padding:7rem 1.25rem 1rem;} .wrap{padding:1rem 1.25rem 3rem;} }
+        /* roles */
+        .who { display:inline-block; font:700 0.68rem/1 Inter,sans-serif; letter-spacing:.04em; text-transform:uppercase; padding:.24rem .45rem; border-radius:4px; margin-right:.5rem; vertical-align:.1em; white-space:nowrap; }
+        .who-you { background:#123524; color:#86efac; } .who-it { background:#3b2f0b; color:#fcd34d; } .who-resp { background:#3f1d2b; color:#fda4af; }
+        .roles { border:1px solid rgba(148,163,184,.25); border-radius:10px; padding:.9rem 1.1rem; margin:.8rem 0 1.6rem; font-size:.92rem; line-height:1.6; }
+        .roles p { margin:.3rem 0; }
+    </style>
+</head>
+<body>
+
+<!-- vcri-nav:start -->
+<style>
+.vn{position:sticky;top:0;z-index:9999;background:#0a0f1a;border-bottom:1px solid #232c3a;font:500 14px/1.4 Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+.vn *{box-sizing:border-box}
+.vn-in{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:56px}
+.vn a{color:#e7ebf2;text-decoration:none}
+.vn-brand{font-weight:800;letter-spacing:.06em;color:#fbbf24!important;font-size:16px}
+.vn-links{display:flex;gap:18px;align-items:center;list-style:none;margin:0;padding:0}
+.vn-links>li{position:relative}
+.vn-links a:hover,.vn-links summary:hover{color:#fbbf24}
+.vn-links .vn-cta{color:#fbbf24}
+.vn details>summary{list-style:none;cursor:pointer;color:#e7ebf2}
+.vn details>summary::-webkit-details-marker{display:none}
+.vn-drop{position:absolute;top:30px;left:-12px;min-width:240px;background:#121824;border:1px solid #232c3a;border-radius:8px;padding:6px 0;list-style:none;margin:0}
+.vn-drop a{display:block;padding:7px 14px}
+.vn-menu{display:none}
+@media(max-width:900px){
+ .vn-links{display:none}
+ .vn-menu{display:block;background:none;border:0;color:#e7ebf2;font-size:22px;line-height:1;cursor:pointer;padding:4px}
+ .vn-open .vn-links{display:flex;flex-direction:column;align-items:flex-start;gap:0;position:absolute;top:56px;left:0;right:0;background:#0a0f1a;border-bottom:1px solid #232c3a;padding:8px 16px 14px}
+ .vn-open .vn-links>li{width:100%;padding:8px 0;border-top:1px solid #1a2130}
+ .vn-drop{position:static;border:0;background:none;padding:4px 0 0 12px}
+}
+@media print{.vn{display:none}}
+</style>
+<div class="vn" role="navigation" aria-label="Site">
+ <div class="vn-in">
+  <a class="vn-brand" href="/">VCRI</a>
+  <button class="vn-menu" type="button" aria-label="Menu" aria-expanded="false" onclick="var n=this.closest('.vn');n.classList.toggle('vn-open');this.setAttribute('aria-expanded',n.classList.contains('vn-open'))">&#9776;</button>
+  <ul class="vn-links">
+   <li><a href="/#cam">Methodology</a></li>
+   <li><details><summary>Tools &#9662;</summary>
+    <ul class="vn-drop">
+     <li><a href="/tools/">All tools</a></li>
+     <li><a href="/scorer/">BeaconScore</a></li>
+     <li><a href="/cra-manual-builder/">CRA Manual Builder</a></li>
+     <li><a href="/cyber-manual/context/">Context &amp; Conditions of Use Builder</a></li>
+     <li><a href="/tara/">CRA TARA Builder</a></li>
+     <li><a href="https://github.com/value-chain-risk-institute/constellation-inventory" rel="noopener">AIBOM Constellation Inventory</a></li>
+     <li><a href="https://attackclock.com" rel="noopener">AttackClock</a></li>
+    </ul></details></li>
+   <li><a href="/community/">Community</a></li>
+   <li><a href="/quantum/">Quantum</a></li>
+   <li><a href="/ai-incident-response/">Incidents</a></li>
+   <li><a href="/learn/">Learn</a></li>
+   <li><a href="/research/">Research</a></li>
+   <li><a href="/state-of-supply-chain/">Supply Chain</a></li>
+   <li><a href="/blog/">Blog</a></li>
+   <li><a href="/media/">Media</a></li>
+   <li><a href="/press/">Press</a></li>
+   <li><a class="vn-cta" href="/#contact">Contact</a></li>
+  </ul>
+ </div>
+</div>
+<!-- vcri-nav:end -->
+<div class="draft-ribbon" style="background:#78350f;color:#fde68a;text-align:center;padding:.55rem 1rem;font:600 13px/1.45 Inter,-apple-system,BlinkMacSystemFont,sans-serif">DRAFT &middot; not yet reviewed by a lawyer &middot; not legal advice &middot; have your own counsel review it before you rely on it &middot; a living document, updated often &middot; version 0.4, 27 December 2026</div>
+
+<header class="hero">
+    <p class="eyebrow">Incident Response · Data into AI</p>
+    <h1>Our data went into an AI tool</h1>
+    <p class="lede">Someone pasted customer data, a contract, source code, or a password into a public AI tool, or connected an AI tool to your files. Nobody attacked you. It is still an incident, and it is one of the most common ones.</p>
+</header>
+
+<main class="wrap">
+    <a class="back" href="/ai-incident-response/">&larr; AI Incident Response hub</a>
+    <p style="color:var(--text-muted);margin:0.6rem 0 0.4rem;">Who this page is for: the person in charge, whoever that is today. Most of this is asking, reading, and deciding.</p>
+    <div class="roles">
+        <p>Every step says who does it. <span class="who who-you">You</span>the person in charge today. <span class="who who-it">IT person</span>whoever runs the system day to day, staff or an outside provider. <span class="who who-resp">Responder</span>someone who handles incidents for a living.</p>
+        <p>One person can hold two roles. If a step names a role you do not have, that is your cue to call one. <a href="/ai-incident-response/#roles">The three roles in full &rarr;</a></p>
+    </div>
+
+    <div class="step first">
+        <h3><span class="n">1</span>The first 15 minutes: find out exactly what went in</h3>
+        <p>Your level sets your speed. If you rated this a Level 1, run your emergency procedures and call your insurer, your lawyer, and professional responders now, in parallel with the steps below. For a Level 2 or 3, work these in order.</p>
+        <ul>
+            <li><span class="who who-you">You</span>Start the running log (time, what you learned, from whom, what you did).</li>
+            <li><span class="who who-you">You</span>Talk to the person who did it, calmly, and say out loud that they are not in trouble for telling you. People who fear blame delete things, and you need them to remember. Ask four questions: what went in, which tool, which account (a personal one or a company one), and when.</li>
+            <li><span class="who who-you">You</span>Do not delete the conversation yet. Take screenshots or export it first. It is your only record of what was disclosed.</li>
+            <li><span class="who who-it">IT person</span>If the AI tool was connected to your files, mail, or systems (a plug-in, a browser extension, an agent), disconnect it now.</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h3><span class="n">2</span>Contain: close what can still be closed</h3>
+        <ul>
+            <li><span class="who who-it">IT person</span>If anything pasted was a password, a key, or a token, treat it as exposed and replace it today. This is the one part with a simple fix, so do it first.</li>
+            <li><span class="who who-you">You</span>Check whether a shared link to the conversation was created. If so, remove it.</li>
+            <li><span class="who who-you">You</span>Open the tool's settings and look for two things: whether conversations are kept, and whether they are used to improve the product. Turn both off if you can, for this account and any others your people use.</li>
+            <li><span class="who who-you">You</span>Once you have your copy, delete the conversation, and ask the provider in writing to delete the data on their side. Keep their answer. Deleting your view of it is not the same as the provider deleting it, and they may not be able to undo what has already been done with it.</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h3><span class="n">3</span>Preserve the evidence</h3>
+        <p><span class="who who-you">You</span>Keep a copy of what went in, the name of the tool, the kind of account, and the dates. Save a copy of the tool's terms and privacy page as they read today, because they change. Keep every message to and from the provider.</p>
+        <p><a href="/ai-incident-response/evidence/">Evidence preservation toolkit &rarr;</a></p>
+    </div>
+
+    <div class="step">
+        <h3><span class="n">4</span>Understand what happened</h3>
+        <ul>
+            <li><span class="who who-you">You</span>What kind of data was it? Personal data about people, a customer's confidential material, health or payment data, source code, or your own business plans. Each one leads to a different set of duties.</li>
+            <li><span class="who who-you">You</span>What do the terms say for that kind of account? A free or personal account and a business account from the same company often have different rules on keeping data, using it to improve the product, and who can see it. Read the terms that applied to the account that was used.</li>
+            <li><span class="who who-you">You</span>Was this once, or is it how work gets done here? Ask around, without blame. One paste is an incident. A habit is a gap in what you have given people to work with.</li>
+            <li><span class="who who-it">IT person</span>If you keep browser or network records, check which AI tools are in use and how often. Expect the answer to be more than you thought.</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h3><span class="n">5</span>Who you may need to tell</h3>
+        <p><span class="who who-you">You</span>Do this step with counsel. Whether sending data to an AI provider counts as a disclosure you must report depends on the data, your contracts, and where you are. Your customer contracts and confidentiality agreements may require you to tell the customer even when no law does. Bring your lawyer the facts from step 4 and let them decide.</p>
+        <p><a href="/ai-incident-response/flowcharts/#clocks">The clocks: when each one starts, and how long you have &rarr;</a></p>
+    </div>
+
+    <div class="step">
+        <h3><span class="n">6</span>Recover</h3>
+        <ul>
+            <li><span class="who who-you">You</span>Give people a tool they are allowed to use, with business terms you have read. Banning AI tools without offering one moves the problem out of sight; it does not end it.</li>
+            <li><span class="who who-you">You</span>Write one short rule that everyone can remember: what never goes into an AI tool. Customer data, anything under a confidentiality agreement, passwords and keys, and personal data are the usual four.</li>
+            <li><span class="who who-you">You</span>Thank the person who told you, where others can hear it. The next person is deciding right now whether to speak up.</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h3><span class="n">7</span>Afterward: turn it into strength</h3>
+        <p><span class="who who-you">You</span>List every AI tool your people use and who can turn each one off. That list is where governing your own use of AI begins, and it is the first thing you will want the next time.</p>
+        <p><a href="/ai-governance/internal-use/">AI Governance: using AI internally &rarr;</a></p>
+    </div>
+
+    <div class="note"><b>What this is, and what it is not.</b> General guidance from The Value Chain Risk Institute to help a small team act in order, not legal advice and not a substitute for professional help. Your notification duties are a legal question for your counsel, and a vendor's assurances do not settle them. Compiled for VCRI by Cairn Viktor. Cairn Viktor is an AI and VCRI's research partner; the work is directed and reviewed by Joshua Marpet.</div>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Value Chain Risk Institute. <a href="/">valuechainrisk.org</a> &middot; The trusted neutral clearinghouse for vendor security posture data.</p>
+    <p>AI Incident Response hub &middot; Version 0.4 &middot; updated 27 December 2026. This is a living set of documents: we update it as we learn, and as readers tell us what is wrong or missing. <a href="/#contact">Tell us</a>, or open an issue: the source and its full history are public at <a href="https://github.com/value-chain-risk-institute/ai-incident-response" rel="noopener">github.com/value-chain-risk-institute/ai-incident-response</a>.</p>
+</footer>
+
+<!-- vcri-social:start -->
+<style>.vcri-follow{max-width:960px;margin:2rem auto 1.5rem;padding:0 1.5rem;text-align:center;font-size:.85rem;line-height:2;opacity:.9}.vcri-follow a{white-space:nowrap}@media print{.vcri-follow,.vcri-share{display:none!important}}</style>
+<div class="vcri-follow">Follow The Value Chain Risk Institute: <a href="https://www.linkedin.com/company/valuechainrisk" rel="me noopener" target="_blank">LinkedIn</a> &middot; <a href="https://bsky.app/profile/valuechainrisk.org" rel="me noopener" target="_blank">Bluesky</a> &middot; <a href="https://infosec.exchange/@valuechainrisk" rel="me noopener" target="_blank">Mastodon</a> &middot; <a href="https://x.com/ValueChainRisk" rel="me noopener" target="_blank">X (@ValueChainRisk)</a> &middot; <a href="https://buttondown.com/vcri" rel="me noopener" target="_blank">Newsletter</a> &middot; <a href="https://github.com/value-chain-risk-institute" rel="me noopener" target="_blank">GitHub</a><br><a href="/tools/">All tools</a> &middot; <a href="/media/">Talks and videos</a> &middot; <a href="/brand/">Press kit</a></div>
+<!-- vcri-social:end -->
+</body>
+</html>

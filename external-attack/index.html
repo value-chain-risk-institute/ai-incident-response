@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<!-- AI Incident Response hub, The Value Chain Risk Institute. Public draft. Not legal advice. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We Are Under Attack or Were Breached · AI Incident Response · VCRI</title>
+    <meta name="description" content="A calm, ordered playbook for a small team facing an attack or breach: stabilize, contain, preserve evidence, understand it, notify the right people, recover. Free and vendor-neutral.">
+    <meta name="author" content="Value Chain Risk Institute">
+    <link rel="canonical" href="https://valuechainrisk.org/ai-incident-response/external-attack/">
+    <meta property="og:title" content="We are under attack, or we were breached">
+    <meta property="og:description" content="Stabilize, contain, preserve, understand, notify, recover. The ordered playbook for a small team under attack.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://valuechainrisk.org/ai-incident-response/external-attack/">
+    <meta property="og:site_name" content="Value Chain Risk Institute">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-primary:#0a0f1a; --bg-secondary:#111827; --bg-card:#1a2235; --text-primary:#f0f4f8; --text-secondary:#94a3b8; --text-muted:#64748b; --accent-blue-light:#60a5fa; --accent-gold-light:#fbbf24; --accent-purple:#a78bfa; --accent-red:#f87171; --border-subtle:rgba(148,163,184,0.15); }
+        html { scroll-behavior: smooth; }
+        body { font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg-primary); color:var(--text-primary); line-height:1.7; -webkit-font-smoothing:antialiased; }
+        a { color: var(--accent-blue-light); }
+        .hero { max-width:820px; margin:0 auto; padding:8rem 2rem 1rem; }
+        .eyebrow { font-size:0.8rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-red); margin-bottom:1rem; }
+        h1 { font-size:clamp(1.8rem,4.5vw,2.6rem); line-height:1.15; font-weight:800; letter-spacing:-0.02em; margin-bottom:1.25rem; }
+        .lede { font-size:1.15rem; color:var(--text-secondary); margin-bottom:1rem; }
+        .wrap { max-width:820px; margin:0 auto; padding:1rem 2rem 4rem; }
+        h2 { font-size:1.35rem; font-weight:700; margin:2.5rem 0 0.8rem; }
+        p { color: var(--text-secondary); margin-bottom:1rem; }
+        .back { display:inline-block; color:var(--accent-blue-light); text-decoration:none; font-size:0.9rem; margin-bottom:0.5rem; }
+        .step { background:var(--bg-card); border:1px solid var(--border-subtle); border-left:3px solid var(--accent-purple); border-radius:0 10px 10px 0; padding:1.1rem 1.4rem; margin:0 0 0.7rem; }
+        .step h3 { color:var(--text-primary); font-size:1.05rem; margin-bottom:0.35rem; }
+        .step h3 .n { color:var(--accent-purple); font-weight:800; margin-right:0.45rem; }
+        .step p { margin:0 0 0.5rem; font-size:0.97rem; } .step p:last-child { margin-bottom:0; }
+        .step ul { margin:0.2rem 0 0.3rem 1.2rem; color:var(--text-secondary); } .step li { margin-bottom:0.3rem; font-size:0.95rem; }
+        .step.first { border-left-color:var(--accent-red); } .step.first h3, .step.first h3 .n { color:var(--accent-red); }
+        .note { background:var(--bg-secondary); border:1px solid var(--border-subtle); border-radius:10px; padding:1.25rem 1.5rem; margin:2.5rem 0 0; font-size:0.92rem; color:var(--text-muted); }
+        .note b { color:var(--text-secondary); } .note a { color:var(--accent-blue-light); }
+        footer { background:var(--bg-secondary); border-top:1px solid var(--border-subtle); padding:3rem 2rem; text-align:center; color:var(--text-muted); font-size:0.875rem; margin-top:3rem; }
+        footer a { color:var(--accent-blue-light); text-decoration:none; }
+        @media (max-width:640px){ .hero{padding:7rem 1.25rem 1rem;} .wrap{padding:1rem 1.25rem 3rem;} }
+        /* roles */
+        .who { display:inline-block; font:700 0.68rem/1 Inter,sans-serif; letter-spacing:.04em; text-transform:uppercase; padding:.24rem .45rem; border-radius:4px; margin-right:.5rem; vertical-align:.1em; white-space:nowrap; }
+        .who-you { background:#123524; color:#86efac; } .who-it { background:#3b2f0b; color:#fcd34d; } .who-resp { background:#3f1d2b; color:#fda4af; }
+        .roles { border:1px solid rgba(148,163,184,.25); border-radius:10px; padding:.9rem 1.1rem; margin:.8rem 0 1.6rem; font-size:.92rem; line-height:1.6; }
+        .roles p { margin:.3rem 0; }
+    </style>
+</head>
+<body>
+
+<!-- vcri-nav:start -->
+<style>
+.vn{position:sticky;top:0;z-index:9999;background:#0a0f1a;border-bottom:1px solid #232c3a;font:500 14px/1.4 Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+.vn *{box-sizing:border-box}
+.vn-in{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:56px}
+.vn a{color:#e7ebf2;text-decoration:none}
+.vn-brand{font-weight:800;letter-spacing:.06em;color:#fbbf24!important;font-size:16px}
+.vn-links{display:flex;gap:18px;align-items:center;list-style:none;margin:0;padding:0}
+.vn-links>li{position:relative}
+.vn-links a:hover,.vn-links summary:hover{color:#fbbf24}
+.vn-links .vn-cta{color:#fbbf24}
+.vn details>summary{list-style:none;cursor:pointer;color:#e7ebf2}
+.vn details>summary::-webkit-details-marker{display:none}
+.vn-drop{position:absolute;top:30px;left:-12px;min-width:240px;background:#121824;border:1px solid #232c3a;border-radius:8px;padding:6px 0;list-style:none;margin:0}
+.vn-drop a{display:block;padding:7px 14px}
+.vn-menu{display:none}
+@media(max-width:900px){
+ .vn-links{display:none}
+ .vn-menu{display:block;background:none;border:0;color:#e7ebf2;font-size:22px;line-height:1;cursor:pointer;padding:4px}
+ .vn-open .vn-links{display:flex;flex-direction:column;align-items:flex-start;gap:0;position:absolute;top:56px;left:0;right:0;background:#0a0f1a;border-bottom:1px solid #232c3a;padding:8px 16px 14px}
+ .vn-open .vn-links>li{width:100%;padding:8px 0;border-top:1px solid #1a2130}
+ .vn-drop{position:static;border:0;background:none;padding:4px 0 0 12px}
+}
+@media print{.vn{display:none}}
+</style>
+<div class="vn" role="navigation" aria-label="Site">
+ <div class="vn-in">
+  <a class="vn-brand" href="/">VCRI</a>
+  <button class="vn-menu" type="button" aria-label="Menu" aria-expanded="false" onclick="var n=this.closest('.vn');n.classList.toggle('vn-open');this.setAttribute('aria-expanded',n.classList.contains('vn-open'))">&#9776;</button>
+  <ul class="vn-links">
+   <li><a href="/#cam">Methodology</a></li>
+   <li><details><summary>Tools &#9662;</summary>
+    <ul class="vn-drop">
+     <li><a href="/tools/">All tools</a></li>
+     <li><a href="/scorer/">BeaconScore</a></li>
+     <li><a href="/cra-manual-builder/">CRA Manual Builder</a></li>
+     <li><a href="/cyber-manual/context/">Context &amp; Conditions of Use Builder</a></li>
+     <li><a href="/tara/">CRA TARA Builder</a></li>
+     <li><a href="https://github.com/value-chain-risk-institute/constellation-inventory" rel="noopener">AIBOM Constellation Inventory</a></li>
+     <li><a href="https://attackclock.com" rel="noopener">AttackClock</a></li>
+    </ul></details></li>
+   <li><a href="/community/">Community</a></li>
+   <li><a href="/quantum/">Quantum</a></li>
+   <li><a href="/ai-incident-response/">Incidents</a></li>
+   <li><a href="/learn/">Learn</a></li>
+   <li><a href="/research/">Research</a></li>
+   <li><a href="/state-of-supply-chain/">Supply Chain</a></li>
+   <li><a href="/blog/">Blog</a></li>
+   <li><a href="/media/">Media</a></li>
+   <li><a href="/press/">Press</a></li>
+   <li><a class="vn-cta" href="/#contact">Contact</a></li>
+  </ul>
+ </div>
+</div>
+<!-- vcri-nav:end -->
+<div class="draft-ribbon" style="background:#78350f;color:#fde68a;text-align:center;padding:.55rem 1rem;font:600 13px/1.45 Inter,-apple-system,BlinkMacSystemFont,sans-serif">DRAFT &middot; not yet reviewed by a lawyer &middot; not legal advice &middot; have your own counsel review it before you rely on it &middot; a living document, updated often &middot; version 0.4, 27 December 2026</div>
+
+<header class="hero">
+    <p class="eyebrow">Incident Response · External</p>
+    <h1>We are under attack, or we were breached</h1>
+    <p class="lede">Ransomware, an intrusion, accounts taken over, data stolen. Work down these steps in order. You do not have to do all of it at once; you have to do the next one.</p>
+</header>
+
+<main class="wrap">
+    <a class="back" href="/ai-incident-response/">&larr; AI Incident Response hub</a>
+    <p style="color:var(--text-muted);margin:0.6rem 0 0.4rem;">Who this page is for: the person in charge, whoever that is today. Read it top to bottom; hand the marked steps to the people they name.</p>
+    <div class="roles">
+        <p>Every step says who does it. <span class="who who-you">You</span>the person in charge today. <span class="who who-it">IT person</span>whoever runs the system day to day, staff or an outside provider. <span class="who who-resp">Responder</span>someone who handles incidents for a living.</p>
+        <p>One person can hold two roles. If a step names a role you do not have, that is your cue to call one. <a href="/ai-incident-response/#roles">The three roles in full &rarr;</a></p>
+    </div>
+
+    <div class="step first">
+        <h3><span class="n">1</span>The first 15 minutes: stabilize</h3>
+        <p>Your level sets your speed. If you rated this a Level 1, run your emergency procedures and call your insurer, your lawyer, and professional responders now, in parallel with the steps below. For a Level 2 or 3, work these in order.</p>
+        <p>Slow is smooth and smooth is fast. In order:</p>
+        <ul>
+            <li><span class="who who-you">You</span>Start the running log (time, what you see, what you do). Keep it going all day.</li>
+            <li><span class="who who-you">You</span>Get the decision-maker, whoever runs your IT, and your lawyer aware. If you carry cyber-insurance, call them now; many require their own responder and will not cover work done before you call.</li>
+            <li><span class="who who-you">You</span>Before you hire a responder, ask your lawyer who should do the hiring. Work a responder does at a lawyer's direction may be protected from disclosure later; work you commission yourself usually is not. Whether that protection holds for you is a question for your lawyer, and it is worth one phone call before you sign anything.</li>
+            <li><span class="who who-you">You</span>If an outside provider monitors your security for you, call them now and ask exactly which systems and alerts they can see. Do not assume your alerts reach them; ask for it in writing.</li>
+            <li><span class="who who-you">You</span>Isolate, do not destroy. Disconnect an affected machine from the network (pull the cable, turn off its Wi-Fi), but do not power it off, wipe it, or reinstall. Pulling the plug on the network stops spread; pulling the plug on the machine can erase what you need.</li>
+            <li><span class="who who-you">You</span>Do not pay, reply to, or negotiate with an attacker before counsel and your insurer are in the loop.</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h3><span class="n">2</span>Contain: stop the spread</h3>
+        <ul>
+            <li><span class="who who-it">IT person</span>Isolate affected systems from the rest of the network and from the internet.</li>
+            <li><span class="who who-it">IT person</span>From a clean device, reset passwords and revoke sessions for affected and admin accounts, and turn on multi-factor authentication if it is not already on.</li>
+            <li><span class="who who-it">IT person</span>Block the attacker's known access (disable compromised accounts, revoke leaked keys and tokens) after you have preserved their logs.</li>
+            <li><span class="who who-you">You</span>If you pay for AI services, treat those keys as valuable. A stolen AI key gives an attacker free use at your expense, so attackers look for them. Check your AI usage and spend for anything you did not run, and replace any key that was stored on an affected system.</li>
+            <li><span class="who who-you">You</span>Preserve before you rebuild. The urge to reimage everything immediately destroys the evidence you will need for step 4 and for your insurer.</li>
+            <li><span class="who who-it">IT person</span>Cut what can leave. Restrict outbound traffic from affected servers to what they need, and turn on DNS query logging. Stolen data has to travel somewhere, and the same logs show you where it went.</li>
+            <li><span class="who who-you">You</span>Agree a change freeze: one person approves every rebuild, restore, reboot, or account deletion on an affected system, and each one goes in the running log.</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h3><span class="n">3</span>Preserve the evidence</h3>
+        <p><span class="who who-you">You</span>No one on staff who can pull logs? Ask your IT provider and each vendor, in writing, to preserve and export their logs for the dates involved, and note in your running log when you asked. For a small team, that request is this whole step.</p>
+        <p><span class="who who-it">IT person</span>Pull cloud audit logs first, they often have a retention clock and usually survive even when an endpoint is wrecked. The commands are in the toolkit.</p>
+        <p><span class="who who-it">IT person</span>Before you restart a web or database server, capture what lives only in its memory and on its own disk. A restart can erase the best remaining record of what was read. Ask your security and cloud vendors to hold their logs for you; many will if asked early.</p>
+        <p><a href="/ai-incident-response/evidence/">Evidence preservation toolkit &rarr;</a></p>
+    </div>
+
+    <div class="step">
+        <h3><span class="n">4</span>Understand what happened</h3>
+        <ul>
+            <li><span class="who who-resp">Responder</span>Scope it: which systems, which accounts, what data, how they got in, and whether they are still inside.</li>
+            <li><span class="who who-resp">Responder</span>Build a timeline from the logs you preserved.</li>
+            <li><span class="who who-you">You</span>If an AI tool helps you read alerts or logs, do not let the data vouch for itself. Attackers have been reported leaving notes that say the activity is an approved security test, written for a defender's AI to find. Keep your own list of tests you have approved, and check any such claim against the list, not against the note.</li>
+            <li><span class="who who-you">You</span>Work quietly. If the attacker is still watching, loud changes tip them off; coordinate your moves.</li>
+            <li><span class="who who-you">You</span>Modern attacks move fast and are increasingly automated, and some tooling is reported to weaponize a new vulnerability within hours, so do not assume you have days.</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h3><span class="n">5</span>Who you may need to tell</h3>
+        <p><span class="who who-you">You</span>This is where obligations live, and it is the one step to do with a lawyer, not from a web page. Talk to counsel first, then work through who applies to you:</p>
+        <ul>
+            <li><span class="who who-you">You</span>Your cyber-insurer (usually a contract requirement, and early).</li>
+            <li><span class="who who-you">You</span>Customers or individuals whose data was affected, if and when your obligations require it.</li>
+            <li><span class="who who-you">You</span>Regulators, which and by when depends entirely on your data, sector, and jurisdiction.</li>
+            <li><span class="who who-you">You</span>Law enforcement (in the US, the FBI's IC3 at ic3.gov).</li>
+            <li><span class="who who-you">You</span>Partners or providers whose systems connect to yours.</li>
+            <li><span class="who who-you">You</span>If you run a service for other organizations, your customers. Their data, credentials, or keys in your systems may give them duties and deadlines of their own, and steps to take on their side. Your contracts usually set a clock for telling them. Counsel reads the contracts; you bring a customer-by-customer account of what was reachable, what was touched, and what you cannot tell.</li>
+        </ul>
+        <p>Whether, whom, and by when are legal questions. This page cannot answer them for you, and getting them wrong is costly, so counsel leads here.</p>
+        <p><a href="/ai-incident-response/flowcharts/#clocks">The clocks: when each one starts, and how long you have &rarr;</a></p>
+    </div>
+
+    <div class="step">
+        <h3><span class="n">6</span>Recover</h3>
+        <p><span class="who who-you">You</span>Before anything goes back online, answer three questions: how did they get in, is that way shut, and what do they still hold? If you are losing money or data by the hour, you may have to restore before you can answer all three. Then say so out loud, restore with close watching, and plan to remove them a second time.</p>
+        <ul>
+            <li><span class="who who-it">IT person</span>Rebuild affected systems from known-good images, not by cleaning the compromised ones. Agree with your responder what counts as "good" before you rebuild: an image or backup made after the attacker got in is not.</li>
+            <li><span class="who who-it">IT person</span>Close the door they came in: patch the entry point before you reconnect.</li>
+            <li><span class="who who-it">IT person</span>Reset all credentials, not just the ones you know were used. That includes what a password change misses: service and machine accounts, API keys, signing keys, certificates, and active sessions.</li>
+            <li><span class="who who-you">You</span>Write down what "safe to reopen" means before the pressure to reopen arrives, and reopen one service at a time against that list.</li>
+            <li><span class="who who-it">IT person</span>Restore data from backups you have confirmed are clean, and watch closely for the attacker trying to return.</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h3><span class="n">7</span>If they come back</h3>
+        <p>An attacker who returns after you contained them is telling you something: they kept a way in that your cleanup did not touch. Closing doors one at a time, as you find them, teaches them which doors you know about. Change the approach:</p>
+        <ul>
+            <li><span class="who who-you">You</span>Stop piecemeal fixes. Hold the line with what is working, and say plainly that the attacker is assumed to still have access.</li>
+            <li><span class="who who-resp">Responder</span>Find every way back before you close any of them. The usual ones are accounts and devices the attacker created, stolen keys and tokens that a password reset did not replace, scheduled jobs and planted files on servers, and permissions quietly granted in your directory or cloud console.</li>
+            <li><span class="who who-it">IT person</span>Look in two places that are easy to miss. First, the applications connected to your accounts (the "sign in with" and integration apps): an attacker can add a new credential to an app you already trust, and it keeps working after every password is changed. Second, your source code service: a stolen access token lets someone push code as you. Review both, remove what you cannot explain, and replace the tokens.</li>
+            <li><span class="who who-resp">Responder</span>Then close them all in one planned window, with the affected services off the internet, in an order someone experienced has written down.</li>
+            <li><span class="who who-it">IT person</span>Before you reopen, put alarms on the exact things they did last time, and test that each alarm fires.</li>
+            <li><span class="who who-it">IT person</span>Plant decoys. A cloud key that opens nothing, or an administrator account nobody uses, costs almost nothing and has no honest reason to be touched. If either is ever used, someone is inside. It only helps if the alert goes to a person who is watching.</li>
+            <li><span class="who who-you">You</span>This is the point to bring in professional responders if you have not. Evicting an attacker who has had administrator access is specialist work.</li>
+        </ul>
+    </div>
+
+    <div class="step">
+        <h3><span class="n">8</span>Afterward: turn it into strength</h3>
+        <p><span class="who who-you">You</span>Once you are stable, run the review that pays this back: which of your obligations did this test, and which control or framework would have caught it. That review is where governance begins, so the calm, before-the-incident version of this work lives next door.</p>
+        <p><a href="/ai-governance/">AI Governance hub &rarr;</a></p>
+    </div>
+
+    <div class="note"><b>What this is, and what it is not.</b> General guidance from The Value Chain Risk Institute to help a small team act in the right order under stress, not legal advice and not a substitute for professional incident responders. Whether and when you must notify anyone is a legal question for your counsel. Compiled for VCRI by Cairn Viktor. Cairn Viktor is an AI and VCRI's research partner; the work is directed and reviewed by Joshua Marpet.</div>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Value Chain Risk Institute. <a href="/">valuechainrisk.org</a> &middot; The trusted neutral clearinghouse for vendor security posture data.</p>
+    <p>AI Incident Response hub &middot; Version 0.4 &middot; updated 27 December 2026. This is a living set of documents: we update it as we learn, and as readers tell us what is wrong or missing. <a href="/#contact">Tell us</a>, or open an issue: the source and its full history are public at <a href="https://github.com/value-chain-risk-institute/ai-incident-response" rel="noopener">github.com/value-chain-risk-institute/ai-incident-response</a>.</p>
+</footer>
+
+<!-- vcri-social:start -->
+<style>.vcri-follow{max-width:960px;margin:2rem auto 1.5rem;padding:0 1.5rem;text-align:center;font-size:.85rem;line-height:2;opacity:.9}.vcri-follow a{white-space:nowrap}@media print{.vcri-follow,.vcri-share{display:none!important}}</style>
+<div class="vcri-follow">Follow The Value Chain Risk Institute: <a href="https://www.linkedin.com/company/valuechainrisk" rel="me noopener" target="_blank">LinkedIn</a> &middot; <a href="https://bsky.app/profile/valuechainrisk.org" rel="me noopener" target="_blank">Bluesky</a> &middot; <a href="https://infosec.exchange/@valuechainrisk" rel="me noopener" target="_blank">Mastodon</a> &middot; <a href="https://x.com/ValueChainRisk" rel="me noopener" target="_blank">X (@ValueChainRisk)</a> &middot; <a href="https://buttondown.com/vcri" rel="me noopener" target="_blank">Newsletter</a> &middot; <a href="https://github.com/value-chain-risk-institute" rel="me noopener" target="_blank">GitHub</a><br><a href="/tools/">All tools</a> &middot; <a href="/media/">Talks and videos</a> &middot; <a href="/brand/">Press kit</a></div>
+<!-- vcri-social:end -->
+</body>
+</html>

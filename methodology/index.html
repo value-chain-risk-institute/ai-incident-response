@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<!-- AI Incident Response hub, The Value Chain Risk Institute. Public draft. Not legal advice. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incident Response Methodology · AI Incident Response · VCRI</title>
+    <meta name="description" content="How incident response actually works, as one continuum from readiness to response to hardening. Why it is not the same job as digital forensics, and what to expect from anyone you hire. Free and vendor-neutral.">
+    <meta name="author" content="Value Chain Risk Institute">
+    <link rel="canonical" href="https://valuechainrisk.org/ai-incident-response/methodology/">
+    <meta property="og:title" content="How incident response actually works">
+    <meta property="og:description" content="Readiness to response to hardening as one continuum. Why it is not digital forensics, and what to expect from anyone you hire.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://valuechainrisk.org/ai-incident-response/methodology/">
+    <meta property="og:site_name" content="Value Chain Risk Institute">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-primary:#0a0f1a; --bg-secondary:#111827; --bg-card:#1a2235; --text-primary:#f0f4f8; --text-secondary:#94a3b8; --text-muted:#64748b; --accent-blue-light:#60a5fa; --accent-gold:#f59e0b; --accent-gold-light:#fbbf24; --accent-purple:#a78bfa; --accent-red:#f87171; --accent-green:#34d399; --border-subtle:rgba(148,163,184,0.15); }
+        html { scroll-behavior: smooth; }
+        body { font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg-primary); color:var(--text-primary); line-height:1.7; -webkit-font-smoothing:antialiased; }
+        a { color: var(--accent-blue-light); }
+        .hero { max-width:820px; margin:0 auto; padding:8rem 2rem 1rem; }
+        .eyebrow { font-size:0.8rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-purple); margin-bottom:1rem; }
+        h1 { font-size:clamp(1.8rem,4.5vw,2.6rem); line-height:1.15; font-weight:800; letter-spacing:-0.02em; margin-bottom:1.25rem; }
+        .lede { font-size:1.15rem; color:var(--text-secondary); margin-bottom:1rem; }
+        .wrap { max-width:820px; margin:0 auto; padding:1rem 2rem 4rem; }
+        h2 { font-size:1.35rem; font-weight:700; margin:2.8rem 0 1.2rem; }
+        h3 { font-size:1.05rem; font-weight:700; color:var(--text-primary); margin-bottom:0.5rem; }
+        p { color: var(--text-secondary); margin-bottom:1rem; }
+        ul { color:var(--text-secondary); margin:0 0 1rem 1.2rem; }
+        li { margin-bottom:0.4rem; }
+        .back { display:inline-block; color:var(--accent-blue-light); text-decoration:none; font-size:0.9rem; margin-bottom:0.5rem; }
+
+        .contrast { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0; }
+        .ccard { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:10px; padding:1.1rem 1.25rem; }
+        .ccard h3 { margin-bottom:0.6rem; }
+        .ccard.forensic { border-top:3px solid var(--text-muted); }
+        .ccard.ir { border-top:3px solid var(--accent-purple); }
+        .ccard p { font-size:0.93rem; margin-bottom:0.5rem; }
+        .ccard p:last-child { margin-bottom:0; }
+
+        .step { background:var(--bg-card); border:1px solid var(--border-subtle); border-left:3px solid var(--accent-purple); border-radius:10px; padding:1.1rem 1.3rem; margin:0 0 1rem; }
+        .step.s0 { border-left-color:var(--accent-purple); }
+        .step.s1 { border-left-color:var(--accent-red); }
+        .step.s2 { border-left-color:var(--accent-gold); }
+        .step.s3 { border-left-color:var(--accent-blue-light); }
+        .step.s4 { border-left-color:var(--accent-green); }
+        .step h3 .num { font-weight:800; color:var(--text-muted); margin-right:0.5rem; }
+        .step p { font-size:0.95rem; margin-bottom:0.6rem; }
+        .line { font-size:0.92rem; color:var(--text-secondary); margin-bottom:0.4rem; }
+        .line .tag { display:inline-block; min-width:118px; font-size:0.72rem; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; color:var(--accent-gold-light); vertical-align:top; }
+        .line.gives .tag { color:var(--accent-green); }
+        .line.forensics .tag { color:var(--accent-blue-light); }
+        .line b { color:var(--text-primary); font-weight:600; }
+
+        .shift { border-bottom:1px solid var(--border-subtle); padding:0.9rem 0; }
+        .shift:last-child { border-bottom:0; }
+        .shift h3 { margin-bottom:0.3rem; }
+        .shift p { font-size:0.93rem; margin-bottom:0; }
+
+        .note { background:var(--bg-secondary); border:1px solid var(--border-subtle); border-radius:10px; padding:1.25rem 1.5rem; margin:2.8rem 0 0; font-size:0.92rem; color:var(--text-muted); }
+        .note b { color:var(--text-secondary); } .note a { color:var(--accent-blue-light); }
+        footer { background:var(--bg-secondary); border-top:1px solid var(--border-subtle); padding:3rem 2rem; text-align:center; color:var(--text-muted); font-size:0.875rem; margin-top:3rem; }
+        footer a { color:var(--accent-blue-light); text-decoration:none; }
+        @media (max-width:640px){ .hero{padding:7rem 1.25rem 1rem;} .wrap{padding:1rem 1.25rem 3rem;} .contrast{grid-template-columns:1fr;} .line .tag{display:block;min-width:0;margin-bottom:0.1rem;} }
+        /* roles */
+        .who { display:inline-block; font:700 0.68rem/1 Inter,sans-serif; letter-spacing:.04em; text-transform:uppercase; padding:.24rem .45rem; border-radius:4px; margin-right:.5rem; vertical-align:.1em; white-space:nowrap; }
+        .who-you { background:#123524; color:#86efac; } .who-it { background:#3b2f0b; color:#fcd34d; } .who-resp { background:#3f1d2b; color:#fda4af; }
+        .roles { border:1px solid rgba(148,163,184,.25); border-radius:10px; padding:.9rem 1.1rem; margin:.8rem 0 1.6rem; font-size:.92rem; line-height:1.6; }
+        .roles p { margin:.3rem 0; }
+    </style>
+</head>
+<body>
+
+<!-- vcri-nav:start -->
+<style>
+.vn{position:sticky;top:0;z-index:9999;background:#0a0f1a;border-bottom:1px solid #232c3a;font:500 14px/1.4 Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+.vn *{box-sizing:border-box}
+.vn-in{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:56px}
+.vn a{color:#e7ebf2;text-decoration:none}
+.vn-brand{font-weight:800;letter-spacing:.06em;color:#fbbf24!important;font-size:16px}
+.vn-links{display:flex;gap:18px;align-items:center;list-style:none;margin:0;padding:0}
+.vn-links>li{position:relative}
+.vn-links a:hover,.vn-links summary:hover{color:#fbbf24}
+.vn-links .vn-cta{color:#fbbf24}
+.vn details>summary{list-style:none;cursor:pointer;color:#e7ebf2}
+.vn details>summary::-webkit-details-marker{display:none}
+.vn-drop{position:absolute;top:30px;left:-12px;min-width:240px;background:#121824;border:1px solid #232c3a;border-radius:8px;padding:6px 0;list-style:none;margin:0}
+.vn-drop a{display:block;padding:7px 14px}
+.vn-menu{display:none}
+@media(max-width:900px){
+ .vn-links{display:none}
+ .vn-menu{display:block;background:none;border:0;color:#e7ebf2;font-size:22px;line-height:1;cursor:pointer;padding:4px}
+ .vn-open .vn-links{display:flex;flex-direction:column;align-items:flex-start;gap:0;position:absolute;top:56px;left:0;right:0;background:#0a0f1a;border-bottom:1px solid #232c3a;padding:8px 16px 14px}
+ .vn-open .vn-links>li{width:100%;padding:8px 0;border-top:1px solid #1a2130}
+ .vn-drop{position:static;border:0;background:none;padding:4px 0 0 12px}
+}
+@media print{.vn{display:none}}
+</style>
+<div class="vn" role="navigation" aria-label="Site">
+ <div class="vn-in">
+  <a class="vn-brand" href="/">VCRI</a>
+  <button class="vn-menu" type="button" aria-label="Menu" aria-expanded="false" onclick="var n=this.closest('.vn');n.classList.toggle('vn-open');this.setAttribute('aria-expanded',n.classList.contains('vn-open'))">&#9776;</button>
+  <ul class="vn-links">
+   <li><a href="/#cam">Methodology</a></li>
+   <li><details><summary>Tools &#9662;</summary>
+    <ul class="vn-drop">
+     <li><a href="/tools/">All tools</a></li>
+     <li><a href="/scorer/">BeaconScore</a></li>
+     <li><a href="/cra-manual-builder/">CRA Manual Builder</a></li>
+     <li><a href="/cyber-manual/context/">Context &amp; Conditions of Use Builder</a></li>
+     <li><a href="/tara/">CRA TARA Builder</a></li>
+     <li><a href="https://github.com/value-chain-risk-institute/constellation-inventory" rel="noopener">AIBOM Constellation Inventory</a></li>
+     <li><a href="https://attackclock.com" rel="noopener">AttackClock</a></li>
+    </ul></details></li>
+   <li><a href="/community/">Community</a></li>
+   <li><a href="/quantum/">Quantum</a></li>
+   <li><a href="/ai-incident-response/">Incidents</a></li>
+   <li><a href="/learn/">Learn</a></li>
+   <li><a href="/research/">Research</a></li>
+   <li><a href="/state-of-supply-chain/">Supply Chain</a></li>
+   <li><a href="/blog/">Blog</a></li>
+   <li><a href="/media/">Media</a></li>
+   <li><a href="/press/">Press</a></li>
+   <li><a class="vn-cta" href="/#contact">Contact</a></li>
+  </ul>
+ </div>
+</div>
+<!-- vcri-nav:end -->
+<div class="draft-ribbon" style="background:#78350f;color:#fde68a;text-align:center;padding:.55rem 1rem;font:600 13px/1.45 Inter,-apple-system,BlinkMacSystemFont,sans-serif">DRAFT &middot; not yet reviewed by a lawyer &middot; not legal advice &middot; have your own counsel review it before you rely on it &middot; a living document, updated often &middot; version 0.4, 27 December 2026</div>
+
+<header class="hero">
+    <p class="eyebrow">Incident Response · Methodology</p>
+    <h1>How incident response actually works</h1>
+    <p class="lede">Incident response is one continuum, from getting ready, to running the response, to making sure it never happens the same way again. It is a close cousin of digital forensics, and it is not the same job. This is the shape of the work, and what to expect from anyone you hire to do it.</p>
+</header>
+
+<main class="wrap">
+    <a class="back" href="/ai-incident-response/">&larr; AI Incident Response hub</a>
+    <p style="color:var(--text-muted);margin:0.6rem 0 0.4rem;">Who this page is for: responders, and anyone about to hire one.</p>
+    <div class="roles">
+        <p>Every step says who does it. <span class="who who-you">You</span>the person in charge today. <span class="who who-it">IT person</span>whoever runs the system day to day, staff or an outside provider. <span class="who who-resp">Responder</span>someone who handles incidents for a living.</p>
+        <p>One person can hold two roles. If a step names a role you do not have, that is your cue to call one. <a href="/ai-incident-response/#roles">The three roles in full &rarr;</a></p>
+    </div>
+
+    <h2>Forensics and incident response are different jobs</h2>
+    <p>People use the words together, and the skills overlap, so it is worth being precise. The two answer different questions, serve different clocks, and finish with different things in hand.</p>
+    <div class="contrast">
+        <div class="ccard forensic">
+            <h3>Digital forensics</h3>
+            <p>Answers a question for the record: what happened, proven to an evidentiary standard.</p>
+            <p>Runs on a legal timeline. Slow, complete, defensible. Chain of custody matters more than speed.</p>
+            <p>The product is the truth, documented in a report that will hold up later.</p>
+        </div>
+        <div class="ccard ir">
+            <h3>Incident response</h3>
+            <p>Runs an operation for a business: stop the harm, restore service, reduce the chance it recurs.</p>
+            <p>Runs on a business clock. Fast, decisive, often acting before the picture is complete.</p>
+            <p>The product is a client who is operational, more resilient, and holding a prioritized fix list.</p>
+        </div>
+    </div>
+    <p>Forensics is not the opposite of incident response. It is one phase inside it. Good response uses forensic discipline to answer the "where did we go wrong" question well. The mistake is letting the forensic habit, wait for certainty and write the report, set the pace for the whole engagement while the business is still bleeding.</p>
+
+    <h2>The engagement, from first call to never again</h2>
+    <p>This maps onto the public scaffolding most responders know, the lifecycle in NIST SP 800-61 Revision 2 and the SANS PICERL cycle (Revision 3, published in 2025, arranges the same work around the functions of the NIST Cybersecurity Framework). The phases below are the operating version: the question each one answers, the decision that defines it, and what the client should have in hand when it closes.</p>
+
+    <div class="step s0">
+        <h3><span class="num">0</span>Prepare, before anything happens</h3>
+        <p>The proactive half of the same discipline. Readiness is cheaper than response, and it is what makes response fast when the call comes. This is the work you buy on a quiet day: a plan, named roles, a contact sheet, playbooks, and a tabletop to prove they work. Two cheap additions pay for themselves: a few decoys that alert when touched, and a written list of the security tests you have approved, so that a claim of "this is an authorized test" can be checked.</p>
+        <div class="line"><span class="tag">Question</span>Are we ready, and do we know who does what?</div>
+        <div class="line"><span class="tag">Decision</span>What we will have in place, and who holds the pager.</div>
+        <div class="line"><span class="tag">Who</span><span class="who who-you">You</span>decides and signs. <span class="who who-it">IT person</span>sets up logging, backups, and decoys.</div>
+        <div class="line gives"><span class="tag">Client gets</span>An incident plan, a severity triage, playbooks, and a tested contact list including counsel and insurer.</div>
+    </div>
+
+    <div class="step s1">
+        <h3><span class="num">1</span>Stabilize and contain</h3>
+        <p>Stop active harm. This phase rewards decisions over evidence: you isolate, you cut access, you preserve what you can without slowing the bleeding-stop. You will act on an incomplete picture, and that is correct.</p>
+        <div class="line"><span class="tag">Question</span>How do we stop this from getting worse right now?</div>
+        <div class="line"><span class="tag">Decision</span>What to isolate, disconnect, or shut down, and in what order.</div>
+        <div class="line"><span class="tag">Who</span><span class="who who-you">You</span>decides. <span class="who who-it">IT person</span>carries it out. <span class="who who-resp">Responder</span>directs, if it is serious enough to have one.</div>
+        <div class="line gives"><span class="tag">Client gets</span>The harm contained, and a running log started so nothing is lost.</div>
+        <div class="line forensics"><span class="tag">Forensics</span>Preserve before you remediate: capture volatile state and images where you can, then let recovery proceed.</div>
+    </div>
+
+    <div class="step s2">
+        <h3><span class="num">2</span>Recover</h3>
+        <p>Get the business operational again from a known-good state. This is often where the client feels the engagement is "done", and where a good responder makes sure recovery does not quietly reintroduce the problem.</p>
+        <div class="line"><span class="tag">Question</span>How do we get back to running, safely?</div>
+        <div class="line"><span class="tag">Decision</span>What counts as clean, and when it is safe to restore.</div>
+        <div class="line"><span class="tag">Who</span><span class="who who-it">IT person</span>rebuilds and restores. <span class="who who-resp">Responder</span>says what counts as clean. <span class="who who-you">You</span>decides when to reopen.</div>
+        <div class="line gives"><span class="tag">Client gets</span>Service restored from trusted backups or rebuilds, with monitoring on the way back up.</div>
+        <p>Recover and understand are numbered here, but they are not strictly in order. How much understanding you need before you restore depends on how badly the client is bleeding. A business losing money or data by the hour recovers first. Even then, three questions come before anything goes back online: how did they get in, is that way shut, and what do they still hold? Without those answers the attacker comes back the same way. If the questions cannot be answered in time, say so, restore with close watching, and plan a second eviction. If the attacker held administrator access, or has already returned after a containment, the three questions need a responder's full answer first: find every way back in, evict them in one planned move, and then recover. Restoring service onto access the attacker still holds is not recovery.</p>
+    </div>
+
+    <div class="step s3">
+        <h3><span class="num">3</span>Understand: where did we go wrong</h3>
+        <p>Now that the fire is out, reconstruct it. Root cause and attack path, built to a standard that holds up to counsel, insurers, and regulators. This is where the forensic engine runs hard, and where the "grab the logs, analyze" instinct is exactly right.</p>
+        <div class="line"><span class="tag">Question</span>What actually happened, and how did they get in?</div>
+        <div class="line"><span class="tag">Decision</span>How deep to dig, and when the picture is good enough to act on.</div>
+        <div class="line"><span class="tag">Who</span><span class="who who-resp">Responder</span>does the work. <span class="who who-you">You</span>decides when the picture is good enough.</div>
+        <div class="line gives"><span class="tag">Client gets</span>A defensible timeline and root-cause account, with preserved evidence and chain of custody.</div>
+        <div class="line forensics"><span class="tag">Forensics</span>The full forensic discipline lives here, in service of the next phase, not as the end of the engagement.</div>
+    </div>
+
+    <div class="step s4">
+        <h3><span class="num">4</span>Never again</h3>
+        <p>The phase most teams do badly or skip, and the one that earns the next engagement. Turn the root cause into concrete hardening and a resilience roadmap, so the same path cannot be walked twice. Lessons that stay in a report change nothing; lessons that become controls do.</p>
+        <div class="line"><span class="tag">Question</span>How do we make sure we never take this one again?</div>
+        <div class="line"><span class="tag">Decision</span>Which fixes are now, which are funded next, and who owns each.</div>
+        <div class="line"><span class="tag">Who</span><span class="who who-you">You</span>owns the list and the money. <span class="who who-it">IT person</span>makes the fixes.</div>
+        <div class="line gives"><span class="tag">Client gets</span>A prioritized remediation roadmap, updated playbooks, and a loop back into <a href="/ai-governance/">governance</a>.</div>
+    </div>
+
+    <h2>The mindset shifts that matter</h2>
+    <p>Most of the hard part is not technical. It is running the operation with a different set of reflexes than evidence work trains.</p>
+    <div class="shift">
+        <h3>Decide under uncertainty</h3>
+        <p>Response rewards a good-enough call made fast. Waiting for a complete picture before you contain is a failure mode here, not the virtue it is in forensics.</p>
+    </div>
+    <div class="shift">
+        <h3>Minimize impact, do not just document it</h3>
+        <p>The goal is a client who recovers and does not get hit the same way again. The truth of what happened is a means to that, not the deliverable.</p>
+    </div>
+    <div class="shift">
+        <h3>Hold the preserve-versus-restore tension</h3>
+        <p>The business wants to wipe and rebuild now. Evidence wants everything frozen. The responder arbitrates: preserve enough, quickly, then let recovery move.</p>
+    </div>
+    <div class="shift">
+        <h3>Run the room, not just the box</h3>
+        <p>Executives, counsel, customers, insurers, sometimes regulators and the board. Translating a live incident into decisions those people can make is half the job, and it is not a forensic skill.</p>
+    </div>
+    <div class="shift">
+        <h3>Keep the legal clock in counsel's hands</h3>
+        <p>Whether, whom, and by when to notify is a legal call. The responder brings the facts and the timeline; the lawyer makes the call. See the <a href="/ai-incident-response/flowcharts/">notification flow</a>.</p>
+    </div>
+
+    <h2>What to expect from anyone you hire</h2>
+    <p>If you are the organization in the incident, these are fair questions to ask whoever is helping, before and during. They separate a responder running your operation from a vendor running a process.</p>
+    <ul>
+        <li>Will you contain first, or wait for a complete investigation? The right answer depends on the harm, and they should be able to explain the trade-off.</li>
+        <li>How will you preserve evidence without delaying our recovery?</li>
+        <li>Who on your side runs the executive and counsel conversation, and who runs the technical work?</li>
+        <li>What will we have in hand at the end: just a report, or a report plus a prioritized roadmap and updated playbooks?</li>
+        <li>How do you decide when it is safe for us to go back online?</li>
+        <li>If the attacker comes back, what changes in your approach?</li>
+    </ul>
+
+    <div class="note">
+        <b>What this is, and what it is not.</b> A public nonprofit resource from The Value Chain Risk Institute, describing how incident response is practiced so an organization knows what good looks like and a practitioner has a clear spine to work from. It is general methodology, not legal advice, and the notification decisions it refers to belong to your counsel. Compiled for VCRI by Joshua Marpet and Cairn Viktor. Cairn Viktor is an AI and VCRI's research partner.
+    </div>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Value Chain Risk Institute. <a href="/">valuechainrisk.org</a> &middot; The trusted neutral clearinghouse for vendor security posture data.</p>
+    <p>AI Incident Response hub &middot; Version 0.4 &middot; updated 27 December 2026. This is a living set of documents: we update it as we learn, and as readers tell us what is wrong or missing. <a href="/#contact">Tell us</a>, or open an issue: the source and its full history are public at <a href="https://github.com/value-chain-risk-institute/ai-incident-response" rel="noopener">github.com/value-chain-risk-institute/ai-incident-response</a>.</p>
+</footer>
+
+<!-- vcri-social:start -->
+<style>.vcri-follow{max-width:960px;margin:2rem auto 1.5rem;padding:0 1.5rem;text-align:center;font-size:.85rem;line-height:2;opacity:.9}.vcri-follow a{white-space:nowrap}@media print{.vcri-follow,.vcri-share{display:none!important}}</style>
+<div class="vcri-follow">Follow The Value Chain Risk Institute: <a href="https://www.linkedin.com/company/valuechainrisk" rel="me noopener" target="_blank">LinkedIn</a> &middot; <a href="https://bsky.app/profile/valuechainrisk.org" rel="me noopener" target="_blank">Bluesky</a> &middot; <a href="https://infosec.exchange/@valuechainrisk" rel="me noopener" target="_blank">Mastodon</a> &middot; <a href="https://x.com/ValueChainRisk" rel="me noopener" target="_blank">X (@ValueChainRisk)</a> &middot; <a href="https://buttondown.com/vcri" rel="me noopener" target="_blank">Newsletter</a> &middot; <a href="https://github.com/value-chain-risk-institute" rel="me noopener" target="_blank">GitHub</a><br><a href="/tools/">All tools</a> &middot; <a href="/media/">Talks and videos</a> &middot; <a href="/brand/">Press kit</a></div>
+<!-- vcri-social:end -->
+</body>
+</html>
