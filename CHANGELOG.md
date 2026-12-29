@@ -2,6 +2,13 @@
 
 Newest first. Dates are when the change went live.
 
+## 0.9 (29 December 2026)
+
+From reader feedback.
+
+1. Quiet-day list grows to eight: list everything of yours that answers from the internet, and close what nobody can explain.
+2. Resources page: tools for finding what you have exposed, with five caveats.
+
 ## 0.8 (29 December 2026)
 
 From reader feedback.

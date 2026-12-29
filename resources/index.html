@@ -102,7 +102,7 @@
  </div>
 </div>
 <!-- vcri-nav:end -->
-<div class="draft-ribbon" style="background:#78350f;color:#fde68a;text-align:center;padding:.55rem 1rem;font:600 13px/1.45 Inter,-apple-system,BlinkMacSystemFont,sans-serif">DRAFT &middot; not yet reviewed by a lawyer &middot; not legal advice &middot; have your own counsel review it before you rely on it &middot; a living document, updated often &middot; version 0.7, 27 December 2026</div>
+<div class="draft-ribbon" style="background:#78350f;color:#fde68a;text-align:center;padding:.55rem 1rem;font:600 13px/1.45 Inter,-apple-system,BlinkMacSystemFont,sans-serif">DRAFT &middot; not yet reviewed by a lawyer &middot; not legal advice &middot; have your own counsel review it before you rely on it &middot; a living document, updated often &middot; version 0.9, 29 December 2026</div>
 
 <header class="hero">
     <p class="eyebrow">Incident Response · Where to go deeper</p>
@@ -137,6 +137,24 @@
     <a class="res" href="https://www.volatilityfoundation.org/" target="_blank" rel="noopener"><span class="src">Volatility Foundation</span><h3>Volatility: memory forensics</h3><p>The open-source standard for analyzing memory captures. This is why you isolate rather than power off.</p></a>
     <a class="res" href="https://docs.velociraptor.app/" target="_blank" rel="noopener"><span class="src">Rapid7 · open source</span><h3>Velociraptor: endpoint DFIR</h3><p>Open-source endpoint visibility and collection at scale, for hunting and evidence gathering across many hosts.</p></a>
 
+    <h2 id="exposed">Find what you have exposed (a quiet-day job)</h2>
+    <p class="h2sub">No single tool does this well; it is usually a short chain. Read the caveats first. Links checked 29 December 2026.</p>
+    <ol style="margin:0.6rem 0 0.9rem 1.4rem;line-height:1.55">
+        <li><b>You do not know what you do not know.</b> These tools look only where you point them. A forgotten domain, cloud account, or online service stays invisible.</li>
+        <li><b>It takes an IT person.</b> Running these tools, and reading what they say, is skilled work.</li>
+        <li><b>Check with finance.</b> Cloud, domain, and software bills and card statements show accounts and services that nobody listed.</li>
+        <li><b>Scan only what you own or have permission to scan.</b> Get the permission in writing, and check your hosting and cloud providers' rules before you start.</li>
+        <li><b>A clean result is not a clean bill of health.</b> We have not tested these tools, and listing them is not an endorsement.</li>
+    </ol>
+    <a class="res" href="https://github.com/owasp-amass/amass" target="_blank" rel="noopener"><span class="src">OWASP · open source</span><h3>Amass: find hostnames and assets</h3><p>Maps the names and assets connected to your domains.</p></a>
+    <a class="res" href="https://github.com/projectdiscovery" target="_blank" rel="noopener"><span class="src">ProjectDiscovery · open source</span><h3>subfinder, naabu, httpx, Nuclei</h3><p>In order: find hostnames, find open ports, find which are web pages, check them for known weaknesses.</p></a>
+    <a class="res" href="https://nmap.org/" target="_blank" rel="noopener"><span class="src">Nmap Project · free, own licence</span><h3>Nmap: ports and services</h3><p>Shows which ports answer and what service is behind each.</p></a>
+    <a class="res" href="https://github.com/six2dez/reconftw" target="_blank" rel="noopener"><span class="src">six2dez · open source</span><h3>reconFTW: many tools in one run</h3><p>Chains many discovery and checking tools together.</p></a>
+    <a class="res" href="https://github.com/yogeshojha/rengine" target="_blank" rel="noopener"><span class="src">open source</span><h3>reNgine: a web front end</h3><p>Puts a web interface over this kind of discovery and scanning.</p></a>
+    <a class="res" href="https://github.com/oasm-platform/open-asm" target="_blank" rel="noopener"><span class="src">open source</span><h3>OASM: an asset inventory platform</h3><p>Self-hosted inventory of internet-facing assets, with scanning connected to it.</p></a>
+    <a class="res" href="https://www.shodan.io/" target="_blank" rel="noopener"><span class="src">Shodan · commercial, free account</span><h3>Shodan: what the internet already sees</h3><p>Look up your own public addresses. Not open source, and free use is limited.</p></a>
+    <a class="res" href="https://www.cisa.gov/cyber-hygiene-services" target="_blank" rel="noopener"><span class="src">CISA · free if you qualify</span><h3>Cyber Hygiene vulnerability scanning</h3><p>For U.S. federal, state, local, tribal and territorial governments, and public and private critical infrastructure organizations. Scans your internet-facing systems for you.</p></a>
+
     <h2>Cloud incident response</h2>
     <p class="h2sub">Where the logs and the controls live if your systems are in the cloud.</p>
     <a class="res" href="https://docs.aws.amazon.com/whitepapers/latest/aws-security-incident-response-guide/aws-security-incident-response-guide.html" target="_blank" rel="noopener"><span class="src">AWS</span><h3>AWS Security Incident Response Guide</h3><p>How to respond inside an AWS environment, aligned to the NIST phases.</p></a>
@@ -162,7 +180,7 @@
 
 <footer>
     <p>&copy; 2026 Value Chain Risk Institute. <a href="/">valuechainrisk.org</a> &middot; The trusted neutral clearinghouse for vendor security posture data.</p>
-    <p>AI Incident Response hub &middot; Version 0.8 &middot; updated 29 December 2026. This is a living set of documents: we update it as we learn, and as readers tell us what is wrong or missing. <a href="/#contact">Tell us</a>, or open an issue: the source and its full history are public at <a href="https://github.com/value-chain-risk-institute/ai-incident-response" rel="noopener">github.com/value-chain-risk-institute/ai-incident-response</a>. Free to reuse with credit: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>.</p>
+    <p>AI Incident Response hub &middot; Version 0.9 &middot; updated 29 December 2026. This is a living set of documents: we update it as we learn, and as readers tell us what is wrong or missing. <a href="/#contact">Tell us</a>, or open an issue: the source and its full history are public at <a href="https://github.com/value-chain-risk-institute/ai-incident-response" rel="noopener">github.com/value-chain-risk-institute/ai-incident-response</a>. Free to reuse with credit: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>.</p>
 </footer>
 
 <!-- vcri-social:start -->
