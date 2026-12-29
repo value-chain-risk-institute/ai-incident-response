@@ -2,6 +2,14 @@
 
 Newest first. Dates are when the change went live.
 
+## 0.8 (29 December 2026)
+
+From reader feedback.
+
+1. AI agents that can pay: a step to cancel purchase instructions and have the card issuer or bank revoke the payment token, since turning off the agent's access may not stop credentials already issued.
+2. Evidence page: keep what the person told the agent to do, and its spending limit, next to the action log.
+3. Quiet-day list: get after-hours numbers and try them as if email were down; for tools that can spend money, record which card or account and who at the bank can cut it off.
+
 ## 0.7 (27 December 2026)
 
 1. Incident tracker (template 7): a spreadsheet with a self-filling dashboard, and the same tracker as five slides to print or show. It tracks the seven steps, your deadlines, and four gates to restoration. Suggested by Janice Paulson.
