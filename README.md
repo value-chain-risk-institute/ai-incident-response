@@ -6,7 +6,7 @@ It is a free, vendor-neutral guide for small teams on a bad day: what to do in t
 
 ## Read this first
 
-1. This is a draft. No lawyer has reviewed it. It is not legal advice. Have your own counsel review anything you plan to rely on.
+1. No lawyer has reviewed it. It is not legal advice. Have your own counsel review anything you plan to rely on.
 2. It is a living set of documents. We change it as we learn and as readers tell us what is wrong or missing. The commit history here is the record of every change; CHANGELOG.md is the short version.
 3. The commands on the evidence page have not all been tested on every system and version. Read each one before you run it.
 
@@ -47,4 +47,4 @@ Copyright 2026 Value Chain Risk Institute. Licensed under Creative Commons Attri
 
 You may copy, adapt, and reuse this material, including commercially, as long as you give credit. Suggested credit: "AI Incident Response hub, The Value Chain Risk Institute (Joshua Marpet and Cairn Viktor), https://valuechainrisk.org/ai-incident-response/, CC BY 4.0", and say if you changed it.
 
-The licence covers the hub's text, templates, and command examples. It does not cover the VCRI name and logo. The material is provided as is, with no warranty; it is a draft and is not legal advice.
+The licence covers the hub's text, templates, and command examples. It does not cover the VCRI name and logo. The material is provided as is, with no warranty; it is not legal advice.
