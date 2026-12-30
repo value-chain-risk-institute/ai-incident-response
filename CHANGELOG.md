@@ -2,6 +2,10 @@
 
 Newest first. Dates are when the change went live.
 
+## 1.0 (29 December 2026)
+
+Version 1.0. Same content as 0.10. Still a living document, and still not reviewed by a lawyer.
+
 ## 0.10 (29 December 2026)
 
 1. Templates page, new section 8: briefing the people who own the business by voice, with its own banner: not legal advice, and we are not lawyers.
