@@ -2,6 +2,10 @@
 
 Newest first. Dates are when the change went live.
 
+## 0.10 (29 December 2026)
+
+1. Templates page, new section 8: briefing the people who own the business by voice, with its own banner: not legal advice, and we are not lawyers.
+
 ## 0.9 (29 December 2026)
 
 From reader feedback.
