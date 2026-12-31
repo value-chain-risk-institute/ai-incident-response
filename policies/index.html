@@ -107,7 +107,7 @@
  </div>
 </div>
 <!-- vcri-nav:end -->
-<div class="draft-ribbon" style="background:#78350f;color:#fde68a;text-align:center;padding:.55rem 1rem;font:600 13px/1.45 Inter,-apple-system,BlinkMacSystemFont,sans-serif">Not yet reviewed by a lawyer &middot; not legal advice &middot; have your own counsel review it before you rely on it &middot; a living document, updated often &middot; version 1.0, 29 December 2026</div>
+<div class="draft-ribbon" style="background:#78350f;color:#fde68a;text-align:center;padding:.55rem 1rem;font:600 13px/1.45 Inter,-apple-system,BlinkMacSystemFont,sans-serif">Not yet reviewed by a lawyer &middot; not legal advice &middot; have your own counsel review it before you rely on it &middot; a living document, updated often &middot; version 1.1, 31 December 2026</div>
 
 <header class="hero">
     <p class="eyebrow">Incident Response · Plans &amp; templates</p>
@@ -336,6 +336,46 @@ Signed: ______________________   [NAME, ROLE]</pre>
     </ul>
     <p>People will take notes anyway. Ask them not to, and ask your lawyer early how they want leaders kept informed. Your lawyer may want to be on these calls.</p>
 
+    <h2 id="documents">9. Documents to have ready for investigators <span class="who who-you">You</span> <span class="who who-it">IT person</span></h2>
+    <p>Whoever investigates, your own people or an outside firm, will ask for these. Finding them on a quiet day is far easier than finding them in the middle of an incident. You will not have them all. Write "does not exist" where that is true, and do not hold back the rest while you look.</p>
+    <h3 style="font-size:1.02rem;color:var(--text-primary);margin:1.1rem 0 .3rem;">How you are built</h3>
+    <ul style="margin:0 0 .6rem 1.3rem;line-height:1.7;">
+        <li>Network diagram</li>
+        <li>Data flow diagrams</li>
+        <li>List of systems, devices and cloud services, and who owns each</li>
+        <li>Data classification scheme, and where sensitive data sits</li>
+        <li>List of AI tools and agents in use, what each can reach, and who can turn it off</li>
+    </ul>
+    <h3 style="font-size:1.02rem;color:var(--text-primary);margin:1.1rem 0 .3rem;">Who has access</h3>
+    <ul style="margin:0 0 .6rem 1.3rem;line-height:1.7;">
+        <li>List of accounts, especially administrator, service and remote access</li>
+        <li>People who joined, left or changed role recently</li>
+        <li>Outside providers with access to your systems, with contacts</li>
+    </ul>
+    <h3 style="font-size:1.02rem;color:var(--text-primary);margin:1.1rem 0 .3rem;">Records</h3>
+    <ul style="margin:0 0 .6rem 1.3rem;line-height:1.7;">
+        <li>Where logs live, how long each is kept, and who can pull them</li>
+        <li>Change tickets and the change calendar for the period in question</li>
+        <li>Backups: what, where, how old, and when last test-restored</li>
+        <li>Security tools in place, and who can get into their consoles</li>
+    </ul>
+    <h3 style="font-size:1.02rem;color:var(--text-primary);margin:1.1rem 0 .3rem;">What has already happened</h3>
+    <ul style="margin:0 0 .6rem 1.3rem;line-height:1.7;">
+        <li>A dated timeline so far</li>
+        <li>A record of what has already been changed, rebooted, deleted or touched</li>
+        <li>Any investigation reports, internal or external</li>
+        <li>Any analysis already performed, including screenshots and scan results</li>
+    </ul>
+    <h3 style="font-size:1.02rem;color:var(--text-primary);margin:1.1rem 0 .3rem;">Obligations and rules</h3>
+    <ul style="margin:0 0 .6rem 1.3rem;line-height:1.7;">
+        <li>Cyber insurance policy, with its notice deadline and any approved-firm list</li>
+        <li>Customer, supplier and provider contracts, especially notification terms</li>
+        <li>Incident response plan and security policies</li>
+        <li>Acceptable use and data retention rules</li>
+    </ul>
+    <p style="margin-top:1.2rem;"><a href="investigator-documents.csv" download style="display:inline-block;background:var(--accent-purple);color:#0a0f1a;border-radius:7px;padding:.5rem .95rem;font-size:.9rem;font-weight:700;text-decoration:none;margin:0 .6rem .6rem 0;">Download the checklist (.csv)</a></p>
+    <div class="warn"><b>Before you hand anything over.</b> Ask your lawyer who should receive these and how. Reports and analysis may be legally protected, and passing them around can lose that. Give copies, as they are: do not tidy, update or finish a document after the fact. Send them by a route you trust, not through a system that may be compromised. Never put passwords or keys in the packet.</div>
+
     <div class="note">
         <b>What this is, and what it is not.</b> A public nonprofit resource from The Value Chain Risk Institute: starting skeletons to adapt, not legal advice, and not a complete compliance program. Whether and when you must notify anyone depends on your data, your contracts, and your jurisdiction, so your lawyer approves any outward notice. Compiled for VCRI by Cairn Viktor. Cairn Viktor is an AI and VCRI's research partner; the work is directed and reviewed by Joshua Marpet.
     </div>
@@ -344,7 +384,7 @@ Signed: ______________________   [NAME, ROLE]</pre>
 
 <footer>
     <p>&copy; 2026 Value Chain Risk Institute. <a href="/">valuechainrisk.org</a> &middot; The trusted neutral clearinghouse for vendor security posture data.</p>
-    <p>AI Incident Response hub &middot; Version 1.0 &middot; updated 29 December 2026. This is a living set of documents: we update it as we learn, and as readers tell us what is wrong or missing. <a href="/#contact">Tell us</a>, or open an issue: the source and its full history are public at <a href="https://github.com/value-chain-risk-institute/ai-incident-response" rel="noopener">github.com/value-chain-risk-institute/ai-incident-response</a>. Free to reuse with credit: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>.</p>
+    <p>AI Incident Response hub &middot; Version 1.1 &middot; updated 31 December 2026. This is a living set of documents: we update it as we learn, and as readers tell us what is wrong or missing. <a href="/#contact">Tell us</a>, or open an issue: the source and its full history are public at <a href="https://github.com/value-chain-risk-institute/ai-incident-response" rel="noopener">github.com/value-chain-risk-institute/ai-incident-response</a>. Free to reuse with credit: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>.</p>
 </footer>
 
 <!-- vcri-social:start -->

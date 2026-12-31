@@ -2,6 +2,11 @@
 
 Newest first. Dates are when the change went live.
 
+## 1.1 (31 December 2026)
+
+1. Templates page, new section 9: documents to have ready for investigators, with a downloadable checklist (.csv).
+2. Evidence page: a pointer to that list.
+
 ## 1.0 (29 December 2026)
 
 Version 1.0. Same content as 0.10. Still a living document, and still not reviewed by a lawyer.
