@@ -2,6 +2,10 @@
 
 Newest first. Dates are when the change went live.
 
+## 1.3 (31 December 2026)
+
+1. Investigator document list: installed and running services with versions, and automatic update settings.
+
 ## 1.2 (31 December 2026)
 
 1. Investigator document list: new Inventories group (asset, software, SaaS, information, AI tools).
