@@ -2,6 +2,10 @@
 
 Newest first. Dates are when the change went live.
 
+## 1.2 (31 December 2026)
+
+1. Investigator document list: new Inventories group (asset, software, SaaS, information, AI tools).
+
 ## 1.1 (31 December 2026)
 
 1. Templates page, new section 9: documents to have ready for investigators, with a downloadable checklist (.csv).
